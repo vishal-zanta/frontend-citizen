@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useRef } from "react";
 import { StatusBadge, TypeBadge, SourceBadge } from "@/components/Badges";
 import { Button } from "@/components/ui/button";
 import ComplaintTimeline from "@/components/ComplaintTimeline";
+import TimelineDownloadButton from "@/components/TimelineDownloadButton";
 import {
   MapPin,
   Phone,
@@ -85,18 +86,23 @@ const InfoRow = ({
 const SectionCard = ({
   title,
   icon: Icon,
+  action,
   children,
 }: {
   title: string;
   icon: React.ComponentType<any>;
+  action?: React.ReactNode;
   children: React.ReactNode;
 }) => (
   <div className="bg-muted/30 rounded-lg border border-border/60 p-3 space-y-0.5">
-    <div className="flex items-center gap-1.5 mb-2 pb-2 border-b border-border/60">
-      <Icon className="w-3.5 h-3.5 text-primary" />
-      <h3 className="text-xs font-semibold text-primary uppercase tracking-wide">
-        {title}
-      </h3>
+    <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-border/60">
+      <div className="flex items-center gap-1.5">
+        <Icon className="w-3.5 h-3.5 text-primary" />
+        <h3 className="text-xs font-semibold text-primary uppercase tracking-wide">
+          {title}
+        </h3>
+      </div>
+      {action}
     </div>
     {children}
   </div>
@@ -110,6 +116,7 @@ const EducationDepartmentDetailView = ({
   onPrint?: () => void;
 }) => {
   const { t } = useLanguage();
+  const timelineRef = useRef<HTMLDivElement>(null);
   const payload = data?.departmentPayload;
   const complainant = payload?.complainant;
   const location = payload?.location;
@@ -365,8 +372,17 @@ const EducationDepartmentDetailView = ({
           {/* Timeline / Activity Log */}
           {Array.isArray(data?.timeline) && data.timeline.length > 0 && (
             <div className="xl:col-span-2">
-              <SectionCard title={t("Status & Activity Timeline", "स्थिति और गतिविधि समयरेखा")} icon={Clock}>
-                <div className="pt-2">
+              <SectionCard
+                title={t("Status & Activity Timeline", "स्थिति और गतिविधि समयरेखा")}
+                icon={Clock}
+                action={
+                  <TimelineDownloadButton
+                    targetRef={timelineRef}
+                    complaintId={externalId}
+                  />
+                }
+              >
+                <div ref={timelineRef} className="pt-2">
                   <ComplaintTimeline events={data.timeline} />
                 </div>
               </SectionCard>

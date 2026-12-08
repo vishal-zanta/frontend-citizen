@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import ComplaintTimeline from "@/components/ComplaintTimeline";
+import TimelineDownloadButton from "@/components/TimelineDownloadButton";
 import ComplaintFeedback from "./ComplaintFeedback";
 import { feedbackStatus } from "@/utils/constants";
 import {
@@ -24,6 +25,7 @@ export default function ComplaintDetailsView({
   onPrint,
 }: ComplaintDetailsViewProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const timelineRef = useRef<HTMLDivElement>(null);
   
 
   const filedDateVal = complaint?.updatedAt;
@@ -120,10 +122,18 @@ export default function ComplaintDetailsView({
 
       {complaint.timeline && complaint.timeline.length > 0 && (
         <div className="bg-card rounded-xl border border-border p-4 sm:p-6">
-          <h3 className="font-bold text-foreground mb-4">
-            {t("End to End Complaint Lifecycle", "शिकायत का संपूर्ण जीवनचक्र")}
-          </h3>
-          <ComplaintTimeline events={complaint.timeline} t={t} />
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <h3 className="font-bold text-foreground">
+              {t("End to End Complaint Lifecycle", "शिकायत का संपूर्ण जीवनचक्र")}
+            </h3>
+            <TimelineDownloadButton
+              targetRef={timelineRef}
+              complaintId={complaint.grievanceId || complaint.id || complaint._id}
+            />
+          </div>
+          <div ref={timelineRef}>
+            <ComplaintTimeline events={complaint.timeline} t={t} />
+          </div>
         </div>
       )}
 
