@@ -45,6 +45,8 @@ export default function TimelineDownloadButton({
 
   const label = t("Download Timeline PDF", "समयरेखा PDF डाउनलोड करें");
 
+  return null;
+
   return (
     <Button
       type="button"
