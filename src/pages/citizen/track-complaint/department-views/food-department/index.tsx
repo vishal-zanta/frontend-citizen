@@ -176,7 +176,9 @@ const FoodDeptView = ({
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <StatusBadge status={data?.status || payload?.status || "PENDING"} />
+              {/* <StatusBadge status={data?.status || payload?.status || "PENDING"} /> */}
+                            <StatusBadge status={"IN_PROGRESS"  } /> 
+              
               <Button
                 onClick={onPrint || (() => window.print())}
                 variant="outline"

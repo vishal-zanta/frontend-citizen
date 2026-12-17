@@ -223,7 +223,7 @@ export default function PreviousComplaintsTable({
                         {service}
                       </td>
                       <td className="px-4 py-2.5">
-                        <StatusBadge status={status} />
+                        <StatusBadge status={isExternal? "IN_PROGRESS" : status} />
                       </td>
                       <td className="px-4 py-2.5 text-muted-foreground">
                         {raisedOn
