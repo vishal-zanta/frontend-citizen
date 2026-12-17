@@ -31,6 +31,7 @@ export default function TopBar({ onToggleSidebar, sidebarOpen }: TopBarProps) {
   const [showProfile, setShowProfile] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
+  const nav = useNavigate();
 
   const fullName = profile?.fullName || "Citizen";
   const avatar = fullName
@@ -72,7 +73,7 @@ export default function TopBar({ onToggleSidebar, sidebarOpen }: TopBarProps) {
 
   return (
     <header className="h-14 bg-card border-b border-border flex items-center justify-between px-4 sticky top-0 z-30 shadow-sm">
-      <div className="flex items-center gap-3">
+      <div onClick={()=> nav("/citizen")} className="flex items-center gap-3 cursor-pointer">
         <button
           onClick={onToggleSidebar}
           className="p-1 hover:bg-muted rounded-lg text-foreground focus:outline-none lg:hidden cursor-pointer"
