@@ -16,6 +16,7 @@ import {
   PhoneOutgoing,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { STATUS_ACTIONS } from "@/utils/constants";
 
 const iconMap: Record<string, React.ComponentType<any>> = {
   COMPLAINT_REGISTERED: FilePlus2,
@@ -100,7 +101,25 @@ export default function ComplaintTimeline({ events, t }: ComplaintTimelineProps)
   const { t: hookT } = useLanguage();
   const translate = t || hookT;
 
-  const getLocalizedType = (type: string) => {
+  const getLocalizedType = (
+    type: string,
+    metadata?: TimelineEvent["metadata"],
+  ) => {
+    if (
+      ["STATUS_CHANGE", "STATUS_CHANGED", "STATUS_UPDATED"].includes(type) &&
+      metadata?.status
+    ) {
+      const statusKey = String(metadata.status).toUpperCase();
+      const statusItem = STATUS_ACTIONS.find(
+        (item) => item.value === statusKey,
+      );
+      if (statusItem) {
+        const en = `Complaint ${statusItem.badgeLabel || statusItem.label}`;
+        const hi = `शिकायत ${statusItem.badgeLabelHindi || statusItem.labelHindi || statusItem.badgeLabel || statusItem.label}`;
+        return translate ? translate(en, hi) : en;
+      }
+    }
+
     const item = eventTranslations[type];
     if (!item) {
       const fallbackEn = type
@@ -146,7 +165,7 @@ export default function ComplaintTimeline({ events, t }: ComplaintTimelineProps)
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                 <div className="flex-1">
                   <div className="text-sm font-semibold text-foreground">
-                    {getLocalizedType(event.type)}
+                    {getLocalizedType(event.type, event.metadata)}
                   </div>
                   <div className="text-[11px] text-muted-foreground mt-0.5 animate-pulse-once">
                     {translate("by", "द्वारा")} {actorName}
