@@ -44,7 +44,7 @@ export default function QuickActions({ t }: QuickActionsProps) {
     {
       id: "feedback",
       to: "/citizen/feedback",
-      title: t("Citizen Feedback", "नागरिक प्रतिक्रिया"),
+      title: t("My Feedback", "मेरी प्रतिक्रिया"),
       subtitle: t(
         "Share your satisfaction rating & feedback on resolution",
         "शिकायत समाधान के संबंध में अपनी शिकायत की प्रतिक्रिया और रेटिंग दें"
