@@ -208,21 +208,39 @@ export default function CitizenDashboard() {
     return undefined;
   };
 
+  const getExternalCount = (status: string) => {
+    if (Array.isArray(analytics?.externalAgg)) {
+      return analytics.externalAgg.reduce((sum: number, entry: any) => {
+        const entryStatus = (entry?._id || entry?.status || "").toUpperCase();
+        if (entryStatus === status.toUpperCase()) {
+          return sum + (Number(entry?.count) || 0);
+        }
+        return sum;
+      }, 0);
+    }
+    return 0;
+  };
+
   const totalCount =
     Array.isArray(analytics?.externalAgg) || Array.isArray(analytics?.internalAgg)
       ? externalAggTotal + internalAggTotal
       : (analytics?.totalComplaints ?? analytics?.total ?? 0);
 
+  const externalPendingCount = getExternalCount("PENDING");
   const openCount =
     getInternalCount("OPEN") ?? analytics?.OPEN ?? analytics?.open ?? 0;
   const pendingCount =
-    getInternalCount("PENDING") ?? analytics?.PENDING ?? analytics?.pending ?? 0;
+    (getInternalCount("PENDING") ??
+      analytics?.PENDING ??
+      analytics?.pending ??
+      0) + externalPendingCount;
   const inProgressInternalCount =
     getInternalCount("IN_PROGRESS") ??
     analytics?.IN_PROGRESS ??
     analytics?.inProgress ??
     0;
-  const inProgressCount = inProgressInternalCount + externalAggTotal;
+  const inProgressCount =
+    inProgressInternalCount + Math.max(0, externalAggTotal - externalPendingCount);
   const resolvedCount =
     getInternalCount("RESOLVED") ??
     analytics?.RESOLVED ??
