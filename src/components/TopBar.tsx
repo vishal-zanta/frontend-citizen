@@ -6,6 +6,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import LangSelector from "@/components/LangSelector";
 import AccessibilityTools from "@/components/AccessibilityTools";
 import { useTheme } from "@/context/ThemeContext";
+import { useIdleTimer } from "react-idle-timer";
+import { useQueryClient } from "@tanstack/react-query";
 
 const CITIZEN_NOTIFICATIONS = [
   { id: 1, text: "Your complaint BH-2026-047821 has been resolved ✅", time: "2h ago", type: "success" },
@@ -32,6 +34,7 @@ export default function TopBar({ onToggleSidebar, sidebarOpen }: TopBarProps) {
   const notifRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
   const nav = useNavigate();
+  const qc = useQueryClient();
 
   const fullName = profile?.fullName || "Citizen";
   const avatar = fullName
@@ -63,6 +66,7 @@ export default function TopBar({ onToggleSidebar, sidebarOpen }: TopBarProps) {
       sessionStorage.removeItem("usertoken");
       setProfile(null);
       navigate("/");
+      qc.clear();
   };
 
   const notifIcon = (type: string) => {
@@ -70,6 +74,13 @@ export default function TopBar({ onToggleSidebar, sidebarOpen }: TopBarProps) {
     if (type === "warning") return <AlertCircle className="w-4 h-4 text-amber-500" />;
     return <Info className="w-4 h-4 text-blue-500" />;
   };
+
+    useIdleTimer({
+    timeout: 15 * 60 * 1000,
+    onIdle: handleLogout,
+    debounce: 500,
+    crossTab: true,
+  });
 
   return (
     <header className="h-14 bg-card border-b border-border flex items-center justify-between px-4 sticky top-0 z-30 shadow-sm">
