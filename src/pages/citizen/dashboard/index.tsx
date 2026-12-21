@@ -361,6 +361,8 @@ export default function CitizenDashboard() {
             setSortBy(newSortBy);
             setSortOrder(newSortOrder);
           }}
+          activePage={page}
+          activeLimit={limit}
           Pagination={
             <Pagination
               page={page}

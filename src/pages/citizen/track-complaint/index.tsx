@@ -324,6 +324,8 @@ export default function TrackComplaint({
                 setSortBy(newSortBy);
                 setSortOrder(newSortOrder);
               }}
+              activePage={page}
+              activeLimit={limit}
               Pagination={
                 <Pagination
                   page={page}

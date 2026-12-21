@@ -17,6 +17,8 @@ interface PreviousComplaintsTableProps {
   sortBy?: string;
   sortOrder?: "asc" | "desc" | string;
   onSortChange?: (sortBy?: string, sortOrder?: string) => void;
+  activePage?:number
+  activeLimit?:number
 }
 
 export default function PreviousComplaintsTable({
@@ -28,6 +30,8 @@ export default function PreviousComplaintsTable({
   sortBy,
   sortOrder,
   onSortChange,
+  activePage =1,
+  activeLimit= 10,
 }: PreviousComplaintsTableProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [masterDataMap, setMasterDataMap] = useState<Record<string, any>>({});
@@ -209,7 +213,7 @@ export default function PreviousComplaintsTable({
                       className="hover:bg-[#155DFC]/10 dark:hover:bg-muted/50 cursor-pointer transition-colors"
                     >
                       <td className="px-4 py-2.5 text-muted-foreground font-mono text-xs text-center">
-                        {idx + 1}
+                        {((activePage-1)*activeLimit) +  idx + 1}
                       </td>
                       <td className="px-4 py-2.5 font-mono text-primary font-semibold hover:underline">
                         {complaintNumber}
