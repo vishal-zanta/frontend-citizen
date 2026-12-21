@@ -92,28 +92,44 @@ const router = createBrowserRouter([
       //   index: true,
       //   element: <Navigate to={"/sahyog"} replace />,
       // },
-       {
+      {
         path: "/",
+        element: <SahyogVariant2 />,
+      },
+      {
+        path: "/sahyog",
         element: <SahyogLayout />,
         children: [
           {
             index: true,
-            element: <SahyogHomePage />,
+            element: <Navigate to={"/"} replace />,
           },
+        
           {
-            path: "sahyog/homepage",
-            element: <SahyogHomePage />,
-          },
-           {
-            path: "sahyog/faq",
+            path: "faq",
             element: <Faq />,
           },
         ],
       },
       {
-        path : "/sahyog",
-        element: <Navigate to={"/"} replace />
-        
+        path: "sahyog-variant",
+        element: <Outlet />,
+        children: [
+          {
+            path: "1",
+            element: <SahyogPageVariant1 />,
+          },
+          {
+            path: "2",
+            element: <SahyogLayout />,
+            children: [
+              {
+                index: true,
+                element: <SahyogHomePage />,
+              },
+            ],
+          },
+        ],
       },
       {
         path: "login",
@@ -153,20 +169,7 @@ const router = createBrowserRouter([
         path: "complaint",
         element: <CompliantDetails />,
       },
-        {
-          path : "sahyog-variant",
-          element : <Outlet/>,
-          children : [
-            {
-              path : "1",
-              element: <SahyogPageVariant1/>
-            },
-             {
-              path : "2",
-              element: <SahyogVariant2/>
-            }
-          ]
-        },
+
       {
         path: "*",
         element: <PageNotFound />,
