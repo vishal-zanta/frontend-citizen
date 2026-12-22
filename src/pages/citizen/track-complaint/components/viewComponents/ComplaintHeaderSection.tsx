@@ -18,6 +18,7 @@ interface ComplaintHeaderSectionProps {
   onPrint?: () => void;
   canReopen?: boolean;
   onOpenReopenDialog?: () => void;
+  isLightOnly?: boolean;
 }
 
 export default function ComplaintHeaderSection({
@@ -26,6 +27,7 @@ export default function ComplaintHeaderSection({
   onPrint,
   canReopen,
   onOpenReopenDialog,
+  isLightOnly = false,
 }: ComplaintHeaderSectionProps) {
   const c = complaint;
   const citizenInfo = complaint?.citizenInfo || {};
@@ -46,7 +48,7 @@ export default function ComplaintHeaderSection({
 
   return (
     <>
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+      <div className={`${isLightOnly ? "" : ""}flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4 `}>
         <div>
           <div className="text-xs text-muted-foreground mb-1">
             {natureTitle} {t("Number", "संख्या")}
@@ -55,7 +57,9 @@ export default function ComplaintHeaderSection({
             <h2 className="text-lg sm:text-xl font-bold text-primary font-mono break-all">
               {complaint.grievanceId || complaint.id}
             </h2>
-            {complaint.status && <StatusBadge status={complaint.status} />}
+            {complaint.status && (
+              <StatusBadge status={complaint.status}  />
+            )}
           </div>
           {serviceTitle && (
             <p className="text-sm text-foreground font-medium">

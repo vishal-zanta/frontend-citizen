@@ -87,7 +87,7 @@ const Header: React.FC = () => {
         >
           {t("Citizen login", "नागरिक लॉगिन")}
         </Link>
-        <div className="language nav-language">
+        <div className="language nav-language ">
           <span className="sr-only">{t("Select Language", "भाषा चुनें")}</span>
           <LangSelector
             className="border-0 shadow-none bg-transparent hover:bg-black/5 dark:hover:bg-white/5 py-1 px-1.5"

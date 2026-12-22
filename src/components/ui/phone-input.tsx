@@ -21,39 +21,49 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
+const LightOnlyContext = React.createContext(false);
+
 type PhoneInputProps = Omit<
   React.ComponentProps<"input">,
   "onChange" | "value" | "ref"
 > &
   Omit<RPNInput.Props<typeof RPNInput.default>, "onChange"> & {
     onChange?: (value: RPNInput.Value) => void;
+    isLightOnly?: boolean;
   };
 
 const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
   React.forwardRef<React.ElementRef<typeof RPNInput.default>, PhoneInputProps>(
-    ({ className, onChange, value, disabled, ...props }, ref) => {
+    ({ className, onChange, value, disabled, isLightOnly = false, ...props }, ref) => {
       return (
-        <RPNInput.default
-          ref={ref}
-          className={cn("flex", disabled && "cursor-not-allowed", className)}
-          flagComponent={FlagComponent}
-          countrySelectComponent={CountrySelect}
-          inputComponent={InputComponent}
-          smartCaret={false}
-          value={value || undefined}
-          disabled={disabled}
-          {...props}
-          onChange={(value) => {
-            if (disabled) return;
-            const stripped = (value || "").replace(/\s+/g, "");
-            // remove the leading country calling code (e.g. +91) to count only the national digits
-            const nationalDigits = stripped.replace(/^\+\d{1,2}/, "");
+        <LightOnlyContext.Provider value={isLightOnly}>
+          <RPNInput.default
+            ref={ref}
+            className={cn(
+              "flex",
+              isLightOnly && "light-only",
+              disabled && "cursor-not-allowed",
+              className,
+            )}
+            flagComponent={FlagComponent}
+            countrySelectComponent={CountrySelect}
+            inputComponent={InputComponent}
+            smartCaret={false}
+            value={value || undefined}
+            disabled={disabled}
+            {...props}
+            onChange={(value) => {
+              if (disabled) return;
+              const stripped = (value || "").replace(/\s+/g, "");
+              // remove the leading country calling code (e.g. +91) to count only the national digits
+              const nationalDigits = stripped.replace(/^\+\d{1,2}/, "");
 
-            if (nationalDigits.length <= 10) {
-              onChange?.(value || ("" as RPNInput.Value));
-            }
-          }}
-        />
+              if (nationalDigits.length <= 10) {
+                onChange?.(value || ("" as RPNInput.Value));
+              }
+            }}
+          />
+        </LightOnlyContext.Provider>
       );
     },
   );
@@ -102,6 +112,7 @@ const CountrySelect = ({
   options: countryList,
   onChange,
 }: CountrySelectProps) => {
+  const isLightOnly = React.useContext(LightOnlyContext);
   const scrollAreaRef = React.useRef<HTMLDivElement>(null);
   const [searchValue, setSearchValue] = React.useState("");
   const [isOpen, setIsOpen] = React.useState(false);
@@ -135,7 +146,7 @@ const CountrySelect = ({
           />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[300px] p-0">
+      <PopoverContent className={cn("w-[300px] p-0", isLightOnly && "light-only")}>
         <Command>
           <CommandInput
             value={searchValue}

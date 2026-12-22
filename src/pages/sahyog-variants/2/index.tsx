@@ -21,7 +21,7 @@ const SahyogVariant2: React.FC = () => {
 
   return (
     <div
-      className="sahyog-variant-2 min-h-screen flex flex-col selection:bg-[#f77b10]/20 selection:text-[#113859]"
+      className="sahyog-variant-2 min-h-screen flex flex-col selection:bg-[#f77b10]/20 selection:text-[#113859] light-only"
       style={{
         ["--wide-doodle" as string]: `url(${biharWideDoodle})`,
         ["--continuous-doodle" as string]: `url(${biharContinuousDoodle})`,

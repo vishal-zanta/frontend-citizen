@@ -135,8 +135,9 @@ const CompliantDetails = () => {
   }
 
   return (
-    <HomeLayout>
+    <HomeLayout isLightOnly>
       <AuthLayout
+        isLightOnly
         icon={FileText}
         title={t("Check complaint status", "शिकायत की स्थिति देखें")}
         subtitle={t(
@@ -297,7 +298,7 @@ const Step2: React.FC<Step2Props> = ({ t, data, trackingId, onBack }) => {
   };
 
   return (
-    <HomeLayout isHidePhoto={true}>
+    <HomeLayout isHidePhoto={true} isLightOnly>
       <div className="w-full max-w-7xl mx-auto p-4 sm:p-6 pt-0 sm:pt-0 space-y-6">
         <div className="flex items-center justify-between no-print">
           <Button
@@ -322,6 +323,7 @@ const Step2: React.FC<Step2Props> = ({ t, data, trackingId, onBack }) => {
               complaint={data}
               t={t}
               onPrint={handlePrint}
+              isLightOnly
             />
           </div>
 
@@ -330,7 +332,7 @@ const Step2: React.FC<Step2Props> = ({ t, data, trackingId, onBack }) => {
               <h3 className="font-bold text-foreground mb-4">
                 {t("End to End Complaint Lifecycle", "शिकायत का संपूर्ण जीवनचक्र")}
               </h3>
-              <ComplaintTimeline events={data.timeline} t={t} />
+              <ComplaintTimeline events={data.timeline} t={t} isLightOnly />
             </div>
           )}
         </div>

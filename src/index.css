@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *:not(.light-only, .light-only *)));
 /* Accessibility */
 :root {
   --font-scale: 1;
@@ -184,6 +184,31 @@
   --sidebar-border: hsl(217 33% 20%);
   --sidebar-ring: hsl(217 91% 45%);
   --sidebar: hsl(222 47% 11%);
+}
+
+.light-only {
+  color-scheme: light;
+  background-color: hsl(210 40% 96.1%);
+  color: hsl(222 47% 11%);
+  --background: hsl(210 40% 96.1%);
+  --foreground: hsl(222 47% 11%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(222 47% 11%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(222 47% 11%);
+  --primary: hsl(222 56% 20%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(217 33% 90%);
+  --secondary-foreground: hsl(222 47% 20%);
+  --muted: hsl(210 40% 94%);
+  --muted-foreground: hsl(215 16% 47%);
+  --accent: hsl(217 91% 35%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(214 32% 88%);
+  --input: hsl(214 32% 88%);
+  --ring: hsl(222 56% 20%);
 }
 
 

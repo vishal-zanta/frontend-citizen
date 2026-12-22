@@ -164,6 +164,7 @@ export default function Login() {
 
   return (
     <AuthLayout
+      isLightOnly
       icon={LogIn}
       title={t("Bihar Sahyog Helpline", "बिहार सहयोग हेल्पलाइन")}
       subtitle={
@@ -203,6 +204,7 @@ export default function Login() {
               <div className="relative">
                 <PhoneInput
                   id="phone"
+                  isLightOnly
                   defaultCountry="IN"
                   countrySelectProps={{ disabled: true }}
                   placeholder={t(

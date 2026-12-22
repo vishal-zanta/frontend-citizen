@@ -5,16 +5,17 @@ import { useLanguage } from "@/context/LanguageContext";
 
 interface StatusBadgeProps {
   status: string;
+  isLightOnly?: boolean;
 }
 
-export function StatusBadge({ status }: StatusBadgeProps) {
+export function StatusBadge({ status, isLightOnly = false }: StatusBadgeProps) {
   const languageContext = useLanguage();
   const t = languageContext?.t || ((en: string, _hi: string) => en);
   const meta = getStatusBadgeMeta(status);
   return (
     <Badge
       variant="outline"
-      className={`text-xs font-medium text-nowrap ${meta.badgeClass}`}
+      className={`${isLightOnly ? "light-only " : ""}text-xs font-medium text-nowrap ${meta.badgeClass}`}
     >
       {t("Status", "स्थिति")}: {t(meta.badgeLabel, meta.badgeLabelHindi || meta.badgeLabel)}
     </Badge>

@@ -11,7 +11,11 @@ const API_PARAMS = {
   select: "title,titleHindi,name,nameHindi",
 };
 
-const AvailbleDept: React.FC = () => {
+interface AvailbleDeptProps {
+  isLightOnly?: boolean;
+}
+
+const AvailbleDept: React.FC<AvailbleDeptProps> = ({ isLightOnly = false }) => {
   const { lang, t } = useLanguage();
 
   const {
@@ -49,7 +53,9 @@ const AvailbleDept: React.FC = () => {
   }, [departmentsData, lang]);
 
   return (
-    <div className="mt-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xs border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xs">
+    <div
+      className={`${isLightOnly ? "light-only " : ""}mt-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xs border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xs`}
+    >
       {/* Sleek Header */}
       <div className="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-2.5">

@@ -28,7 +28,7 @@ export default function HeaderBranding() {
   const cceLoginUrl = `${OFFICER_URL.endsWith("/") ? OFFICER_URL : OFFICER_URL + "/"}?role=cce`;
 
   return (
-    <header className="bg-white border-b border-slate-200 shadow-2xs relative z-40">
+    <header className="light-only bg-white border-b border-slate-200 shadow-2xs relative z-40">
       <div className="max-w-7xl mx-auto py-3 px-4 sm:px-8">
         <div className="flex items-center justify-between gap-3">
           {/* Left Branding Group */}

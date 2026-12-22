@@ -95,9 +95,14 @@ interface TimelineEvent {
 interface ComplaintTimelineProps {
   events: TimelineEvent[];
   t?: (en: string, hi: string) => string;
+  isLightOnly?: boolean;
 }
 
-export default function ComplaintTimeline({ events, t }: ComplaintTimelineProps) {
+export default function ComplaintTimeline({
+  events,
+  t,
+  isLightOnly = false,
+}: ComplaintTimelineProps) {
   const { t: hookT } = useLanguage();
   const translate = t || hookT;
 
@@ -132,7 +137,7 @@ export default function ComplaintTimeline({ events, t }: ComplaintTimelineProps)
   };
 
   return (
-    <div className="relative pl-8">
+    <div className={`${isLightOnly ? "" : ""}relative pl-8`}>
       {/* Vertical line */}
       <div className="absolute left-3 top-2 bottom-2 w-0.5 bg-gradient-to-b from-blue-500 via-sky-300 to-slate-200 dark:to-slate-800"></div>
 
