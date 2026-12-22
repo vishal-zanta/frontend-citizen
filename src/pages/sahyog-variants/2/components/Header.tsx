@@ -3,10 +3,12 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import biharLogo from "@/assets/sahyog-variants/2/bihar-logo.webp";
 import LangSelector from "@/components/LangSelector";
+import { OFFICER_URL } from "@/utils/constants";
 
 const Header: React.FC = () => {
   const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const cceLoginUrl = `${OFFICER_URL.endsWith("/") ? OFFICER_URL : OFFICER_URL + "/"}?role=cce`;
 
 
   useEffect(() => {
@@ -62,7 +64,7 @@ const Header: React.FC = () => {
           {t("FAQ", "सामान्य प्रश्न (FAQ)")}
         </Link>
         <a
-          href="https://portal.lumirex.tech/"
+          href={OFFICER_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setMobileMenuOpen(false)}
@@ -71,7 +73,7 @@ const Header: React.FC = () => {
           {t("Department login", "विभागीय लॉगिन")}
         </a>
         <a
-          href="https://portal.lumirex.tech/?role=cce"
+          href={cceLoginUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setMobileMenuOpen(false)}

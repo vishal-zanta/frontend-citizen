@@ -3,10 +3,12 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import biharLogo from "@/assets/sahyog-variants/1/bihar-logo.webp";
 import { content } from "./content";
+import { OFFICER_URL } from "@/utils/constants";
 
 const Header = () => {
   const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const cceLoginUrl = `${OFFICER_URL.endsWith("/") ? OFFICER_URL : OFFICER_URL + "/"}?role=cce`;
 
   const scrollToServices = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -50,7 +52,7 @@ const Header = () => {
             {t(content.header.nav.services.en, content.header.nav.services.hi)}
           </a>
           <a
-            href="https://portal.lumirex.tech/"
+            href={OFFICER_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#162f47] hover:text-[#f57b18] transition-colors py-1 whitespace-nowrap"
@@ -58,7 +60,7 @@ const Header = () => {
             {t(content.header.nav.deptLogin.en, content.header.nav.deptLogin.hi)}
           </a>
           <a
-            href="https://portal.lumirex.tech/?role=cce"
+            href={cceLoginUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#162f47] hover:text-[#f57b18] transition-colors py-1 whitespace-nowrap"
@@ -113,7 +115,7 @@ const Header = () => {
               {t(content.header.nav.services.en, content.header.nav.services.hi)}
             </a>
             <a
-              href="https://portal.lumirex.tech/"
+              href={OFFICER_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
@@ -122,7 +124,7 @@ const Header = () => {
               {t(content.header.nav.deptLogin.en, content.header.nav.deptLogin.hi)}
             </a>
             <a
-              href="https://portal.lumirex.tech/?role=cce"
+              href={cceLoginUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
