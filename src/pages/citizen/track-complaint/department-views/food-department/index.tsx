@@ -179,7 +179,7 @@ const FoodDeptView = ({
               {/* <StatusBadge status={data?.status || payload?.status || "PENDING"} /> */}
               <StatusBadge
                 status={
-                  (data?.status || payload?.status) === "PENDING"
+                  ((data?.status || payload?.status) === "PENDING" || (data?.status || payload?.status) === "RESOLVED")
                     ? data?.status || payload?.status
                     : "IN_PROGRESS"
                 }

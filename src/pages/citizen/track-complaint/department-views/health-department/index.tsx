@@ -186,7 +186,7 @@ const HealthDepartmentDetailView = ({
               {/* <StatusBadge status={data?.status || "PENDING"} /> */}
               <StatusBadge
                 status={
-                  data?.status === "PENDING" ? data?.status : "IN_PROGRESS"
+                  (data?.status === "PENDING" || data?.status ==="RESOLVED") ? data?.status : "IN_PROGRESS"
                 }
               />
 

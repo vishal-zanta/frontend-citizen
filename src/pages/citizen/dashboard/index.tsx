@@ -227,6 +227,7 @@ export default function CitizenDashboard() {
       : (analytics?.totalComplaints ?? analytics?.total ?? 0);
 
   const externalPendingCount = getExternalCount("PENDING");
+  const externalResolvedCount=  getExternalCount("RESOLVED");
   const openCount =
     getInternalCount("OPEN") ?? analytics?.OPEN ?? analytics?.open ?? 0;
   const pendingCount =
@@ -240,12 +241,12 @@ export default function CitizenDashboard() {
     analytics?.inProgress ??
     0;
   const inProgressCount =
-    inProgressInternalCount + Math.max(0, externalAggTotal - externalPendingCount);
+    inProgressInternalCount + Math.max(0, externalAggTotal - externalPendingCount- externalResolvedCount);
   const resolvedCount =
-    getInternalCount("RESOLVED") ??
+   ( getInternalCount("RESOLVED") ??
     analytics?.RESOLVED ??
     analytics?.resolved ??
-    0;
+    0) + externalResolvedCount;
   const closedCount =
     getInternalCount("CLOSED") ?? analytics?.CLOSED ?? analytics?.closed ?? 0;
   const reopenedCount =

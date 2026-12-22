@@ -189,7 +189,7 @@ const EducationDepartmentDetailView = ({
             <div className="flex items-center gap-2">
               <StatusBadge
                 status={
-                  data?.status === "PENDING" ? data?.status : "IN_PROGRESS"
+                  (data?.status === "PENDING" || data?.status ==="RESOLVED") ? data?.status : "IN_PROGRESS"
                 }
               />
               {/* <StatusBadge status={data?.status } />  */}

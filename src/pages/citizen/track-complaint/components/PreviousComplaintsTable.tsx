@@ -230,7 +230,7 @@ export default function PreviousComplaintsTable({
                         <StatusBadge
                           status={
                             isExternal
-                              ? status === "PENDING"
+                              ? (status === "PENDING" || status ==="RESOLVED")
                                 ? status
                                 : "IN_PROGRESS"
                               : status
