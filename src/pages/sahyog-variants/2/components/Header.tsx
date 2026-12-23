@@ -4,6 +4,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import biharLogo from "@/assets/sahyog-variants/2/bihar-logo.webp";
 import LangSelector from "@/components/LangSelector";
 import { OFFICER_URL } from "@/utils/constants";
+import "../sahyog-variation-2.css";
+
 
 const Header: React.FC = () => {
   const { t } = useLanguage();

@@ -79,9 +79,16 @@ const SivirDates: React.FC = () => {
   };
 
   return (
-    <div className="w-full light-only bg-slate-50">
+    <div
+      className="w-full light-only min-h-screen"
+      style={{
+        background:
+          "linear-gradient(150deg, #f8f1e4, #edf2f4 52%, #edf3ec)",
+        color: "#14344c",
+      }}
+    >
       {/* Breadcrumb Navigation */}
-      <div className="bg-slate-100 border-b border-slate-200 py-3 px-4 sm:px-8">
+      {/* <div className="bg-slate-100 border-b border-slate-200 py-3 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Link to="/" className="hover:text-[#1C4D8D] flex items-center gap-1">
             <HomeIcon className="w-3.5 h-3.5" />
@@ -92,10 +99,10 @@ const SivirDates: React.FC = () => {
             {lang === "hi" ? "शिविर तिथियां" : "Sivir Dates"}
           </span>
         </div>
-      </div>
+      </div> */}
 
       {/* Page Hero Header */}
-      <section className="bg-gradient-to-b from-[#1C4D8D] to-[#12335f] text-white py-8 sm:py-10 px-4 sm:px-8 shadow-inner">
+      <section className="bg-gradient-to-r from-[#113859] to-[#255784] text-white py-8 sm:py-10 px-4 sm:px-8 shadow-inner">
         <div className="max-w-7xl mx-auto text-center">
           {/* <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-1 rounded-full text-xs font-semibold mb-3">
             <CalendarDays className="w-3.5 h-3.5 text-amber-300" />
@@ -104,7 +111,7 @@ const SivirDates: React.FC = () => {
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
             {lang === "hi" ? "शिविर तिथियां" : "Sivir Dates"}
           </h1>
-          <p className="text-xs sm:text-sm text-blue-100/90 mt-2 max-w-2xl mx-auto font-normal">
+          <p className="text-xs sm:text-sm text-white/85 mt-2  mx-auto font-normal text-center w-full">
             {lang === "hi"
               ? "जिला, प्रखंड एवं पंचायतवार शिविर तिथियां, अध्यक्ष एवं पुलिस अधिकारी विवरण"
               : "District, Block, and Panchayat-wise Shivir Dates with Chairperson & Police Officer details"}
@@ -116,9 +123,9 @@ const SivirDates: React.FC = () => {
       <section className="py-8 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto space-y-4">
           {/* Controls */}
-          <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <div className="bg-white rounded-xl border border-[#d8dedf] p-4 shadow-2xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#647684] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
@@ -128,7 +135,7 @@ const SivirDates: React.FC = () => {
                     ? "जिला, पंचायत, अधिकारी या मोबाइल खोजें..."
                     : "Search district, panchayat, officer or mobile..."
                 }
-                className="w-full h-9 pl-9 pr-3 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1C4D8D]/20 focus:border-[#1C4D8D]"
+                className="w-full h-9 pl-9 pr-3 text-xs sm:text-sm rounded-lg border border-[#d8dedf] bg-white text-[#14344c] placeholder:text-[#647684] focus:outline-none focus:ring-2 focus:ring-[#113859]/20 focus:border-[#113859]"
               />
             </div>
 
@@ -137,7 +144,7 @@ const SivirDates: React.FC = () => {
                 value={selectedDistrict}
                 onChange={(e) => setSelectedDistrict(e.target.value)}
                 aria-label={lang === "hi" ? "जिला चुनें" : "Filter by District"}
-                className="h-9 px-3 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1C4D8D]/20 focus:border-[#1C4D8D]"
+                className="h-9 px-3 text-xs sm:text-sm rounded-lg border border-[#d8dedf] bg-white text-[#14344c] focus:outline-none focus:ring-2 focus:ring-[#113859]/20 focus:border-[#113859]"
               >
                 <option value="ALL">
                   {lang === "hi" ? "सभी जिले" : "All Districts"}
@@ -153,7 +160,7 @@ const SivirDates: React.FC = () => {
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
                 aria-label={lang === "hi" ? "तिथि चुनें" : "Filter by Shivir Date"}
-                className="h-9 px-3 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1C4D8D]/20 focus:border-[#1C4D8D]"
+                className="h-9 px-3 text-xs sm:text-sm rounded-lg border border-[#d8dedf] bg-white text-[#14344c] focus:outline-none focus:ring-2 focus:ring-[#113859]/20 focus:border-[#113859]"
               >
                 <option value="ALL">
                   {lang === "hi" ? "सभी तिथियां" : "All Dates"}
@@ -169,14 +176,14 @@ const SivirDates: React.FC = () => {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="h-9 px-3 inline-flex items-center gap-1 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer"
+                  className="h-9 px-3 inline-flex items-center gap-1 text-xs font-semibold rounded-lg border border-[#d8dedf] bg-[#faf7ee] hover:bg-[#f8f1e4] text-[#113859] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                   <span>{lang === "hi" ? "रीसेट" : "Reset"}</span>
                 </button>
               )}
 
-              <span className="text-xs font-semibold text-slate-600 bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-lg">
+              <span className="text-xs font-semibold text-[#113859] bg-[#faf7ee] border border-[#d8dedf] px-3 py-1.5 rounded-lg">
                 {lang === "hi"
                   ? `कुल प्रविष्टियां: ${filteredRows.length}`
                   : `Showing ${filteredRows.length} of ${SIVIR_DATES_DATA.length}`}
@@ -185,11 +192,11 @@ const SivirDates: React.FC = () => {
           </div>
 
           {/* Excel-exact Data Table */}
-          <div className="bg-white rounded-xl border border-border shadow-xs overflow-hidden">
+          <div className="bg-white rounded-xl border border-[#d8dedf] shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-slate-900 divide-y divide-border">
-                <thead className="divide-y divide-border">
-                  <tr className="bg-slate-100 text-slate-900 font-bold text-center divide-x divide-border">
+              <table className="w-full text-xs text-[#14344c] divide-y divide-[#d8dedf]">
+                <thead className="divide-y divide-[#d8dedf]">
+                  <tr className="bg-[#faf7ee] text-[#113859] font-bold text-center divide-x divide-[#d8dedf]">
                     <th
                       rowSpan={2}
                       className="px-2.5 py-2 whitespace-nowrap"
@@ -233,7 +240,7 @@ const SivirDates: React.FC = () => {
                       {t("Police Officer", "पुलिस अधिकारी")}
                     </th>
                   </tr>
-                  <tr className="bg-slate-100 text-slate-900 font-bold text-center divide-x divide-border">
+                  <tr className="bg-[#faf7ee] text-[#113859] font-bold text-center divide-x divide-[#d8dedf]">
                     <th className="px-2.5 py-1.5 whitespace-nowrap">
                       {t("Name", "नाम")}
                     </th>
@@ -254,12 +261,12 @@ const SivirDates: React.FC = () => {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="divide-y divide-[#d8dedf]">
                   {filteredRows.length === 0 ? (
                     <tr>
                       <td
                         colSpan={11}
-                        className="px-4 py-8 text-center text-slate-500 text-sm"
+                        className="px-4 py-8 text-center text-[#647684] text-sm"
                       >
                         {lang === "hi"
                           ? "कोई डेटा नहीं मिला"
@@ -270,7 +277,7 @@ const SivirDates: React.FC = () => {
                     filteredRows.map((row, idx) => (
                       <tr
                         key={`${row.a}-${idx}`}
-                        className="bg-white hover:bg-blue-50/40 transition-colors divide-x divide-border"
+                        className="bg-white hover:bg-[#faf7ee] transition-colors divide-x divide-[#d8dedf]"
                       >
                         <td className="px-2.5 py-1.5 whitespace-nowrap font-mono">
                           {row.a}

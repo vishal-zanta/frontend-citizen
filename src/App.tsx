@@ -35,6 +35,7 @@ import Faq from "./pages/sahyog/pages/faq";
 import SahyogPageVariant1 from "./pages/sahyog-variants/1";
 import SahyogVariant2 from "./pages/sahyog-variants/2";
 import SivirDates from "./pages/sahyog/pages/sivir-dates";
+import SahyogNewLayout from "./pages/sahyog/layouts/SahyogNewLayout";
 
 const RootLayout = () => {
   useEffect(() => {
@@ -99,7 +100,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/sahyog",
-        element: <SahyogLayout />,
+        element: <SahyogNewLayout />,
         children: [
           {
             index: true,

@@ -11,6 +11,9 @@ import { useLanguage } from "@/context/LanguageContext";
 import AvailbleDept from "./AvailbleDept";
 import TopBar from "@/pages/sahyog/layouts/TopBar";
 import HeaderBranding from "@/pages/sahyog/layouts/HeaderBranding";
+import Header from "@/pages/sahyog-variants/2/components/Header";
+import Footer from "@/pages/sahyog-variants/2/components/Footer";
+import Disclaimer from "@/pages/sahyog-variants/2/components/Disclaimer";
 
 interface HomeLayoutProps {
   children?: React.ReactNode;
@@ -34,7 +37,7 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({
 
   return (
     <div
-      className={`${isLightOnly ? "light-only bg-slate-50 " : ""}min-h-screen relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-sky-50 ${!isLightOnly ? "dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 " : ""}overflow-x-hidden transition-colors`}
+      className={`${isLightOnly ? "light-only bg-slate-50 " : ""}min-h-screen relative bg-gradient-to-br from-slate-50 via-blue-50/30 to-sky-50 ${!isLightOnly ? "dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 " : ""}overflow-x-hidden transition-colors `}
     >
       {/* Header */}
       {/* <div className="relative z-20 bg-gradient-to-r from-blue-950 via-blue-800 to-blue-600 dark:from-slate-900 dark:via-blue-950 dark:to-blue-900 text-white">
@@ -78,12 +81,16 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({
         </div>
       </div> */}
 
-      <TopBar/>
-      <HeaderBranding/>
+      {/* <TopBar/>
+      <HeaderBranding/> */}
+      <div style={{minHeight: "auto"}} className="sahyog-variant-2">
+
+      <Header />
+      </div>
 
       {/* Main content - CM card on left, Login form on right */}
       <div
-        className={`relative ${isHidePhoto ? "max-w-full" : "max-w-6xl"} mx-auto px-4 sm:px-6 py-8 sm:py-12`}
+        className={`relative ${isHidePhoto ? "max-w-full" : "max-w-6xl"} mx-auto px-4 sm:px-6 py-8 sm:py-12 `}
       >
         <div className="flex flex-col lg:flex-row items-start justify-center gap-8 lg:gap-16">
           {/* Dignitary / CM Card */}
@@ -110,7 +117,7 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({
 
           {/* Right Side / Content */}
           <div
-            className={`w-full ${isHidePhoto ? "max-w-7xl" : "max-w-md"} flex flex-col items-center`}
+            className={`w-full ${isHidePhoto ? "max-w-7xl" : "max-w-md"} flex flex-col items-center `}
           >
             {children}
           </div>
@@ -120,12 +127,16 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({
           <AvailbleDept isLightOnly={isLightOnly} />
         </div>
 
-        <div className="text-center mt-12 text-xs text-muted-foreground">
+        {/* <div className="text-center mt-12 text-xs text-muted-foreground">
           {t(
             `${PORTAL_META.name} - ${PORTAL_META.version} - Government of Bihar - All Rights Reserved`,
             `बिहार सहयोग हेल्पलाइन - ${PORTAL_META.version} - बिहार सरकार - सर्वाधिकार सुरक्षित`,
           )}
-        </div>
+        </div> */}
+      </div>
+       <div style={{minHeight: "auto"}} className="sahyog-variant-2">
+        <Footer/>
+        <Disclaimer/>
       </div>
     </div>
   );
