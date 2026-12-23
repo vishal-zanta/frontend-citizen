@@ -97,10 +97,10 @@ const SivirDates: React.FC = () => {
       {/* Page Hero Header */}
       <section className="bg-gradient-to-b from-[#1C4D8D] to-[#12335f] text-white py-8 sm:py-10 px-4 sm:px-8 shadow-inner">
         <div className="max-w-7xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-1 rounded-full text-xs font-semibold mb-3">
+          {/* <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-1 rounded-full text-xs font-semibold mb-3">
             <CalendarDays className="w-3.5 h-3.5 text-amber-300" />
             <span>{lang === "hi" ? "2027 शिविर अनुसूची" : "2027 Shivir Schedule"}</span>
-          </div>
+          </div> */}
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
             {lang === "hi" ? "शिविर तिथियां" : "Sivir Dates"}
           </h1>
