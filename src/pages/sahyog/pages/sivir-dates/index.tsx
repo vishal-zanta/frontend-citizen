@@ -2,13 +2,25 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, Home as HomeIcon, Search, X } from "lucide-react";
 import { useSahyogTranslation } from "../../translations";
+import { useLanguage } from "@/context/LanguageContext";
 import { SIVIR_DATES_DATA } from "./sivir-dates-data";
 
 const SivirDates: React.FC = () => {
-  const { t, lang } = useSahyogTranslation();
+  const { t: sahyogT, lang } = useSahyogTranslation();
+  const { t } = useLanguage();
   const [search, setSearch] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("ALL");
   const [selectedDate, setSelectedDate] = useState("ALL");
+
+  const districtHindiMap = useMemo(() => {
+    const map = new Map<string, string>();
+    SIVIR_DATES_DATA.forEach((row) => {
+      if (!map.has(row.distic)) {
+        map.set(row.distic, row.disticHindi);
+      }
+    });
+    return map;
+  }, []);
 
   const districts = useMemo(
     () =>
@@ -35,14 +47,21 @@ const SivirDates: React.FC = () => {
       return (
         String(row.a).includes(q) ||
         row.distic.toLowerCase().includes(q) ||
+        row.disticHindi.toLowerCase().includes(q) ||
         row.ber.toLowerCase().includes(q) ||
+        row.berHindi.toLowerCase().includes(q) ||
         row.panchayat.toLowerCase().includes(q) ||
+        row.panchayatHindi.toLowerCase().includes(q) ||
         row.shivirDate.toLowerCase().includes(q) ||
         row.chairpersonName.toLowerCase().includes(q) ||
+        row.chairpersonNameHindi.toLowerCase().includes(q) ||
         row.chairpersonDesignation.toLowerCase().includes(q) ||
+        row.chairpersonDesignationHindi.toLowerCase().includes(q) ||
         row.chairpersonMobile.includes(q) ||
         row.policeOfficerName.toLowerCase().includes(q) ||
+        row.policeOfficerNameHindi.toLowerCase().includes(q) ||
         row.policeOfficerDesignation.toLowerCase().includes(q) ||
+        row.policeOfficerDesignationHindi.toLowerCase().includes(q) ||
         row.policeOfficerMobile.includes(q)
       );
     });
@@ -66,7 +85,7 @@ const SivirDates: React.FC = () => {
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Link to="/" className="hover:text-[#1C4D8D] flex items-center gap-1">
             <HomeIcon className="w-3.5 h-3.5" />
-            <span>{t.navbar.home}</span>
+            <span>{sahyogT.navbar.home}</span>
           </Link>
           <span>/</span>
           <span className="text-[#1C4D8D] font-bold">
@@ -125,7 +144,7 @@ const SivirDates: React.FC = () => {
                 </option>
                 {districts.map((d) => (
                   <option key={d} value={d}>
-                    {d}
+                    {t(d, districtHindiMap.get(d) || d)}
                   </option>
                 ))}
               </select>
@@ -175,63 +194,63 @@ const SivirDates: React.FC = () => {
                       rowSpan={2}
                       className="px-2.5 py-2 whitespace-nowrap"
                     >
-                      A
+                      {t("A", "क्र.")}
                     </th>
                     <th
                       rowSpan={2}
                       className="px-2.5 py-2 whitespace-nowrap"
                     >
-                      DISTRICT
+                      {t("DISTRICT", "जिला")}
                     </th>
                     <th
                       rowSpan={2}
                       className="px-2.5 py-2 whitespace-nowrap"
                     >
-                      BER
+                      {t("BER", "प्रखंड")}
                     </th>
                     <th
                       rowSpan={2}
                       className="px-2.5 py-2 whitespace-nowrap"
                     >
-                      Panchayat
+                      {t("Panchayat", "पंचायत")}
                     </th>
                     <th
                       rowSpan={2}
                       className="px-2.5 py-2 whitespace-nowrap"
                     >
-                      Shivir Date
+                      {t("Shivir Date", "शिविर तिथि")}
                     </th>
                     <th
                       colSpan={3}
                       className="px-2.5 py-1.5 whitespace-nowrap"
                     >
-                      Chairperson
+                      {t("Chairperson", "अध्यक्ष")}
                     </th>
                     <th
                       colSpan={3}
                       className="px-2.5 py-1.5 whitespace-nowrap"
                     >
-                      Police Officer
+                      {t("Police Officer", "पुलिस अधिकारी")}
                     </th>
                   </tr>
                   <tr className="bg-slate-100 text-slate-900 font-bold text-center divide-x divide-border">
                     <th className="px-2.5 py-1.5 whitespace-nowrap">
-                      Name
+                      {t("Name", "नाम")}
                     </th>
                     <th className="px-2.5 py-1.5 whitespace-nowrap">
-                      Designation
+                      {t("Designation", "पदनाम")}
                     </th>
                     <th className="px-2.5 py-1.5 whitespace-nowrap">
-                      Mobile
+                      {t("Mobile", "मोबाइल")}
                     </th>
                     <th className="px-2.5 py-1.5 whitespace-nowrap">
-                      Name
+                      {t("Name", "नाम")}
                     </th>
                     <th className="px-2.5 py-1.5 whitespace-nowrap">
-                      Designation
+                      {t("Designation", "पदनाम")}
                     </th>
                     <th className="px-2.5 py-1.5 whitespace-nowrap">
-                      Mobile
+                      {t("Mobile", "मोबाइल")}
                     </th>
                   </tr>
                 </thead>
@@ -257,31 +276,37 @@ const SivirDates: React.FC = () => {
                           {row.a}
                         </td>
                         <td className="px-2.5 py-1.5 whitespace-nowrap">
-                          {row.distic}
+                          {t(row.distic, row.disticHindi)}
                         </td>
                         <td className="px-2.5 py-1.5 whitespace-nowrap">
-                          {row.ber}
+                          {t(row.ber, row.berHindi)}
                         </td>
                         <td className="px-2.5 py-1.5 whitespace-nowrap">
-                          {row.panchayat}
+                          {t(row.panchayat, row.panchayatHindi)}
                         </td>
                         <td className="px-2.5 py-1.5 whitespace-nowrap font-mono">
                           {row.shivirDate}
                         </td>
                         <td className="px-2.5 py-1.5 whitespace-nowrap">
-                          {row.chairpersonName}
+                          {t(row.chairpersonName, row.chairpersonNameHindi)}
                         </td>
                         <td className="px-2.5 py-1.5 whitespace-nowrap">
-                          {row.chairpersonDesignation}
+                          {t(
+                            row.chairpersonDesignation,
+                            row.chairpersonDesignationHindi,
+                          )}
                         </td>
                         <td className="px-2.5 py-1.5 whitespace-nowrap font-mono">
                           {row.chairpersonMobile}
                         </td>
                         <td className="px-2.5 py-1.5 whitespace-nowrap">
-                          {row.policeOfficerName}
+                          {t(row.policeOfficerName, row.policeOfficerNameHindi)}
                         </td>
                         <td className="px-2.5 py-1.5 whitespace-nowrap">
-                          {row.policeOfficerDesignation}
+                          {t(
+                            row.policeOfficerDesignation,
+                            row.policeOfficerDesignationHindi,
+                          )}
                         </td>
                         <td className="px-2.5 py-1.5 whitespace-nowrap font-mono">
                           {row.policeOfficerMobile}
