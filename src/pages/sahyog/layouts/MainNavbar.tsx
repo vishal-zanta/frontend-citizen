@@ -6,6 +6,7 @@ import {
   FileText,
   UserCheck,
   HelpCircle,
+  CalendarDays,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useSahyogTranslation } from "../translations";
@@ -13,7 +14,7 @@ import { useSahyogTranslation } from "../translations";
 export default function MainNavbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const { t } = useSahyogTranslation();
+  const { t, lang } = useSahyogTranslation();
 
   const toggleDropdown = (name: string) => {
     setActiveDropdown(activeDropdown === name ? null : name);
@@ -68,6 +69,15 @@ export default function MainNavbar() {
                 </Link>
               </div>
             </div>
+
+            {/* 3. Sivir Dates */}
+            <Link
+              to="/sahyog/sivir-dates"
+              className="px-4 py-2.5 rounded-lg hover:bg-blue-800/80 transition-colors font-medium text-white flex items-center gap-1.5"
+            >
+              <CalendarDays className="w-3.5 h-3.5 opacity-90" />
+              <span>{lang === "hi" ? "शिविर तिथियां" : "Sivir Dates"}</span>
+            </Link>
           </div>
 
           {/* Mobile Toggle Button */}
@@ -132,6 +142,13 @@ export default function MainNavbar() {
               </Link>
             </div>
           )}
+          <Link
+            to="/sahyog/sivir-dates"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-2 text-white font-medium border-b border-blue-800"
+          >
+            {lang === "hi" ? "शिविर तिथियां" : "Sivir Dates"}
+          </Link>
         </div>
       )}
     </nav>

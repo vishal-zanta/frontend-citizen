@@ -8,6 +8,7 @@ import {
   Home,
   FileText,
   HelpCircle,
+  CalendarDays,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useSahyogTranslation } from "../translations";
@@ -23,7 +24,7 @@ import {
 export default function HeaderBranding() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [citizenDropdownOpen, setCitizenDropdownOpen] = useState(false);
-  const { t } = useSahyogTranslation();
+  const { t, lang } = useSahyogTranslation();
 
   const cceLoginUrl = `${OFFICER_URL.endsWith("/") ? OFFICER_URL : OFFICER_URL + "/"}?role=cce`;
 
@@ -144,6 +145,16 @@ export default function HeaderBranding() {
                     >
                       <Home className="w-4 h-4 text-amber-400" />
                       <span>{t.navbar.home}</span>
+                    </Link>
+
+                    {/* Sivir Dates Link */}
+                    <Link
+                      to="/sahyog/sivir-dates"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-blue-800/60 font-semibold text-xs text-white transition-colors"
+                    >
+                      <CalendarDays className="w-4 h-4 text-sky-400" />
+                      <span>{lang === "hi" ? "शिविर तिथियां" : "Sivir Dates"}</span>
                     </Link>
 
                     {/* Citizen Services Accordion */}

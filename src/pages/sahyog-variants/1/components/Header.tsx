@@ -51,6 +51,14 @@ const Header = () => {
           >
             {t(content.header.nav.services.en, content.header.nav.services.hi)}
           </a>
+          <Link
+            to="/sahyog/sivir-dates"
+            onClick={() => setMobileMenuOpen(false)}
+            data-en="Sivir Dates"
+            className="text-[#162f47] hover:text-[#f57b18] transition-colors py-1 whitespace-nowrap"
+          >
+            {t("Sivir Dates", "शिविर तिथियां")}
+          </Link>
           <a
             href={OFFICER_URL}
             target="_blank"
@@ -114,6 +122,14 @@ const Header = () => {
             >
               {t(content.header.nav.services.en, content.header.nav.services.hi)}
             </a>
+            <Link
+              to="/sahyog/sivir-dates"
+              onClick={() => setMobileMenuOpen(false)}
+              data-en="Sivir Dates"
+              className="py-2 px-2 hover:bg-[#f0f5fa] hover:text-[#f57b18] rounded transition-colors"
+            >
+              {t("Sivir Dates", "शिविर तिथियां")}
+            </Link>
             <a
               href={OFFICER_URL}
               target="_blank"

@@ -34,6 +34,7 @@ import CompliantDetails from "./pages/citizen/complaint-details";
 import Faq from "./pages/sahyog/pages/faq";
 import SahyogPageVariant1 from "./pages/sahyog-variants/1";
 import SahyogVariant2 from "./pages/sahyog-variants/2";
+import SivirDates from "./pages/sahyog/pages/sivir-dates";
 
 const RootLayout = () => {
   useEffect(() => {
@@ -108,6 +109,10 @@ const router = createBrowserRouter([
           {
             path: "faq",
             element: <Faq />,
+          },
+          {
+            path: "sivir-dates",
+            element: <SivirDates />,
           },
         ],
       },

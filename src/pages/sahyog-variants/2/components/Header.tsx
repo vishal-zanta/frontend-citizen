@@ -63,6 +63,13 @@ const Header: React.FC = () => {
         >
           {t("FAQ", "सामान्य प्रश्न (FAQ)")}
         </Link>
+        <Link
+          to="/sahyog/sivir-dates"
+          onClick={() => setMobileMenuOpen(false)}
+          data-en="Sivir Dates"
+        >
+          {t("Sivir Dates", "शिविर तिथियां")}
+        </Link>
         <a
           href={OFFICER_URL}
           target="_blank"
