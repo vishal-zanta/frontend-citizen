@@ -34,8 +34,8 @@ export const content = {
         en: "Department login",
       },
       officeLogin: {
-        hi: "कार्यालय लॉगिन",
-        en: "Office login",
+        hi: "नागरिक सहायता लॉगिन",
+        en: "Citizen Support Login",
       },
       citizenLogin: {
         hi: "नागरिक लॉगिन",

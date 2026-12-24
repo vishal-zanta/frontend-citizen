@@ -86,9 +86,9 @@ const Header: React.FC = () => {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setMobileMenuOpen(false)}
-          data-en="Office login"
+          data-en="Citizen Support Login"
         >
-          {t("Office login", "कार्यालय लॉगिन")}
+          {t("Citizen Support Login", "नागरिक सहायता लॉगिन")}
         </a>
         <Link
           to="/login"
