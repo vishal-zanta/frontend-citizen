@@ -9,6 +9,7 @@ import {
   Mail,
 } from "lucide-react";
 import { StatusBadge } from "@/components/Badges";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getEntityLabel } from "./utils";
 
@@ -59,6 +60,14 @@ export default function ComplaintHeaderSection({
             </h2>
             {complaint.status && (
               <StatusBadge status={complaint.status}  />
+            )}
+            {complaint?.isRepeated === true && (
+              <Badge
+                variant="outline"
+                className={`${isLightOnly ? "light-only " : ""}text-xs font-medium text-nowrap bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20`}
+              >
+                {t("Repeated", "दोहराई गई")}
+              </Badge>
             )}
           </div>
           {serviceTitle && (
