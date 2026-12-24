@@ -169,11 +169,11 @@ export default function TrackComplaint({
     : detailData?.data?.data;
 
   // Update input if URL param changes (e.g. user clicks "View Full Timeline")
-  useEffect(() => {
-    if (complaintId) {
-      setSearchId(complaintId);
-    }
-  }, [complaintId]);
+  // useEffect(() => {
+  //   if (complaintId) {
+  //     setSearchId(complaintId);
+  //   }
+  // }, [complaintId]);
 
   // Apply frontend filter based on backend status values
   const filteredComplaints = compl;

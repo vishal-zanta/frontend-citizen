@@ -288,10 +288,31 @@ interface Step2Props {
   onBack: () => void;
 }
 
+const mapComplaintForHeader = (data: any) => {
+  if (!data) return data;
+  const isExternal =
+    data?.grievanceType === "EXTERNAL" || Boolean(data?.departmentCode);
+  if (!isExternal) return data;
+
+  return {
+    ...data,
+    status: data.status === "PENDING" ? data.status : "IN_PROGRESS",
+    citizenInfo: {
+      ...(data.citizenInfo || {}),
+      fullName:
+        data.citizenInfo?.fullName ||
+        data.citizenInfo?.name ||
+        data.citizenName,
+    },
+  };
+};
+
 const Step2: React.FC<Step2Props> = ({ t, data, trackingId, onBack }) => {
   useEffect(() => {
     console.log("Complaint Details API Response Data:", data);
   }, [data]);
+
+  const mappedData = mapComplaintForHeader(data);
 
   const handlePrint = () => {
     window.print();
@@ -320,7 +341,7 @@ const Step2: React.FC<Step2Props> = ({ t, data, trackingId, onBack }) => {
         <div className="print-area space-y-6">
           <div className="bg-card rounded-xl border border-border p-4 sm:p-6">
             <ComplaintHeaderSection
-              complaint={data}
+              complaint={mappedData}
               t={t}
               onPrint={handlePrint}
               isLightOnly
