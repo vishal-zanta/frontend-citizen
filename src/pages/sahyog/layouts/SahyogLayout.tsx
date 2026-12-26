@@ -5,6 +5,7 @@ import HeaderBranding from "./HeaderBranding";
 import MainNavbar from "./MainNavbar";
 import Footer from "./Footer";
 import Chatbot from "@/pages/chatbot";
+import AiChatBot from "@/pages/ai-chatbot";
 
 export default function SahyogLayout() {
   return (
@@ -27,7 +28,9 @@ export default function SahyogLayout() {
       <Footer />
 
       {/* Floating Chatbot Assistant on Bottom Right */}
-      <Chatbot />
+      {/* <Chatbot /> */}
+          <AiChatBot/>
+
     </div>
   );
 }

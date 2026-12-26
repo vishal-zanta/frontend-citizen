@@ -9,6 +9,7 @@ import Header from "@/pages/sahyog-variants/2/components/Header";
 import "../../sahyog-variants/2/sahyog-variation-2.css";
 import Footer from "@/pages/sahyog-variants/2/components/Footer";
 import Disclaimer from "@/pages/sahyog-variants/2/components/Disclaimer";
+import AiChatBot from "@/pages/ai-chatbot";
 
 export default function SahyogNewLayout() {
   return (
@@ -52,7 +53,9 @@ export default function SahyogNewLayout() {
       </div>
 
       {/* Floating Chatbot Assistant on Bottom Right */}
-      <Chatbot />
+      {/* <Chatbot /> */}
+          <AiChatBot/>
+
     </div>
   );
 }

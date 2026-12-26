@@ -14,6 +14,7 @@ import biharWideDoodle from "@/assets/sahyog-variants/2/variation-2/bihar-wide-d
 import biharContinuousDoodle from "@/assets/sahyog-variants/2/variation-2/bihar-continuous-doodle.webp";
 import "./sahyog-variation-2.css";
 import Chatbot from "@/pages/chatbot";
+import AiChatBot from "@/pages/ai-chatbot";
 
 
 const SahyogVariant2: React.FC = () => {
@@ -111,7 +112,8 @@ const SahyogVariant2: React.FC = () => {
       {/* Chatbot modal */}
       {/* {showChatbot && ( */}
         <div className="relative z-50">
-          <Chatbot />
+          {/* <Chatbot /> */}
+          <AiChatBot/>
         </div>
       {/* )} */}
     </div>

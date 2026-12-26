@@ -13,6 +13,7 @@ import Disclaimer from "./components/Disclaimer";
 import FloatingAssistant from "./components/FloatingAssistant";
 import { useLanguage } from "@/context/LanguageContext";
 import Chatbot from "@/pages/chatbot";
+import AiChatBot from "@/pages/ai-chatbot";
 
 const SahyogPageVariant1: React.FC = () => {
   const { t } = useLanguage();
@@ -65,7 +66,9 @@ const SahyogPageVariant1: React.FC = () => {
 
       {/* Floating Sahyog Assistant Widget */}
       {/* <FloatingAssistant /> */}
-      <Chatbot/>
+      {/* <Chatbot/> */}
+          <AiChatBot/>
+
     </div>
   );
 };
