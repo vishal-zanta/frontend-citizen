@@ -5,11 +5,19 @@ import { ChatMessage, scrollToBottom } from "../helpers";
 interface MessageListsProps {
   messages: ChatMessage[];
   sendMessageFn?: (message: string) => void;
+  onRateMessage?: (messageId: string, helpful: boolean) => void;
+  isRating?: boolean;
+  onRetryMessage?: (messageId: string) => void;
+  isRetrying?: boolean;
 }
 
 const MessageLists: React.FC<MessageListsProps> = ({
   messages,
   sendMessageFn,
+  onRateMessage,
+  isRating,
+  onRetryMessage,
+  isRetrying,
 }) => {
   const timerRef = useRef<number | undefined>(null);
   useEffect(() => {
@@ -31,6 +39,7 @@ const MessageLists: React.FC<MessageListsProps> = ({
       }
     };
   }, [messages]);
+  console.log({outgoing : messages.filter(m=> m.isOutgoing), incoming: messages.filter(m=> !m.isOutgoing), allMessages : messages});
   return (
     <div
       id="ai-chat-bot-message-container"
@@ -42,6 +51,10 @@ const MessageLists: React.FC<MessageListsProps> = ({
           message={message}
           idx={idx}
           onOptionClick={sendMessageFn}
+          onRateMessage={onRateMessage}
+          isRating={isRating}
+          onRetryMessage={onRetryMessage}
+          isRetrying={isRetrying}
         />
       ))}
     </div>

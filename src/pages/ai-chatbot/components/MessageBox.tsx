@@ -1,14 +1,29 @@
 import React from "react";
-import { Phone } from "lucide-react";
+import {
+  AlertCircle,
+  Check,
+  Clock,
+  Loader2,
+  Phone,
+  RotateCcw,
+  ThumbsDown,
+  ThumbsUp,
+} from "lucide-react";
+import "./MessageBox.css";
 import { ChatMessage } from "../helpers";
+import Markdown from 'react-markdown'
 
 interface MessageBoxProps {
   message: ChatMessage;
   onOptionClick?: (option: string) => void;
+  onRateMessage?: (messageId: string, helpful: boolean) => void;
+  isRating?: boolean;
+  onRetryMessage?: (messageId: string) => void;
+  isRetrying?: boolean;
   idx:number
 }
 
-const MessageBox: React.FC<MessageBoxProps> = ({ message, onOptionClick , idx}) => {
+const MessageBox: React.FC<MessageBoxProps> = ({ message, onOptionClick, onRateMessage, isRating, onRetryMessage, isRetrying, idx}) => {
   if (message.isLoading) {
     return (
       <div
@@ -67,13 +82,15 @@ const MessageBox: React.FC<MessageBoxProps> = ({ message, onOptionClick , idx}) 
       id={`msg-${message.id}-${message.isLoading ? "loader" : message.isOutgoing ? "outgoing" : "incoming"}-${idx}`}
     >
       <div
-        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm ${
+        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm  ${
           message.isOutgoing
             ? "bg-[#1C4D8D] text-white rounded-tr-sm"
             : "bg-card border border-border text-foreground rounded-tl-sm"
         }`}
       >
-        <div className="whitespace-pre-wrap">{message.text}</div>
+        <div className="whitespace-pre-wrap chat-message-text space-y-0 flex flex-col">
+          <Markdown>{String(message.text || "")}</Markdown>
+        </div>
 
         {!message.isOutgoing &&
           message.contacts &&
@@ -96,10 +113,81 @@ const MessageBox: React.FC<MessageBoxProps> = ({ message, onOptionClick , idx}) 
           )}
       </div>
 
-      {message.timestamp && (
-        <span className="text-[10px] text-muted-foreground px-1">
-          {message.timestamp}
-        </span>
+      {!message.isOutgoing &&
+        !message.isWelcome &&
+        !message.isLoading &&
+        message.rating?.helpful == null && (
+          <div className="flex items-center gap-2 px-1 text-[11px] text-muted-foreground">
+            <span>Is this reply helpful?</span>
+            <button
+              type="button"
+              disabled={isRating}
+              onClick={() => onRateMessage?.(message.id, true)}
+              title="Helpful"
+              aria-label="Thumbs up"
+              className="p-1 rounded hover:bg-muted hover:text-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              <ThumbsUp className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              disabled={isRating}
+              onClick={() => onRateMessage?.(message.id, false)}
+              title="Not helpful"
+              aria-label="Thumbs down"
+              className="p-1 rounded hover:bg-muted hover:text-destructive disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              <ThumbsDown className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+      {(message.timestamp || (message.isOutgoing && message.status)) && (
+        <div className="flex items-center justify-end gap-1 px-1">
+          {message.timestamp && (
+            <span className="text-[10px] text-muted-foreground">
+              {message.timestamp}
+            </span>
+          )}
+          {message.isOutgoing && message.status === "pending" && (
+            <Clock
+              className="w-3 h-3 text-muted-foreground"
+              aria-label="Pending"
+            />
+          )}
+          {message.isOutgoing && message.status === "processing" && (
+            <Loader2
+              className="w-3 h-3 text-muted-foreground animate-spin"
+              aria-label="Processing"
+            />
+          )}
+          {message.isOutgoing && message.status === "sent" && (
+            <Check
+              className="w-3 h-3 text-emerald-500"
+              aria-label="Sent"
+            />
+          )}
+          {message.isOutgoing && message.status === "failed" && (
+            <>
+              <AlertCircle
+                className="w-3 h-3 text-destructive"
+                aria-label="Failed"
+              />
+              <button
+                type="button"
+                disabled={isRetrying}
+                onClick={() => onRetryMessage?.(message.id)}
+                title="Resend message"
+                aria-label="Resend message"
+                className="p-0.5 rounded hover:bg-muted text-destructive disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              >
+                <RotateCcw
+                  className={`w-3 h-3 ${isRetrying ? "animate-spin" : ""}`}
+                />
+              </button>
+            </>
+          )}
+        </div>
       )}
     </div>
   );

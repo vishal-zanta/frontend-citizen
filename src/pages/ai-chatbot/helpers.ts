@@ -13,8 +13,13 @@ export interface ChatMessage {
   isLoading?: boolean;
   options?: string[];
   contacts?: ChatContact[];
+
   timestamp?: string;
   isAnswered?: boolean;
+  status?: string;
+  rating?: {
+    helpful : boolean | null;
+  }
 }
 
 export interface WelcomeData {
@@ -56,16 +61,21 @@ export function mapApiMessageToChatMessage(apiMsg: any): ChatMessage {
   const createdAt = apiMsg?.createdAt ? new Date(apiMsg.createdAt) : new Date();
 
   return {
+    // ...apiMsg,
     id: String(apiMsg?._id ?? apiMsg?.id ?? Date.now()),
     text: textValue,
     isOutgoing: apiMsg?.role === "user",
     options: Array.isArray(apiMsg?.options) ? apiMsg.options : undefined,
     contacts: Array.isArray(apiMsg?.contacts) ? apiMsg.contacts : undefined,
+    rating: apiMsg?.rating ?? { helpful: null },
     timestamp: createdAt.toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
     }),
     isAnswered: apiMsg?.replyStatus === "answered",
+    status : apiMsg?.status,
+   
+    
 
   };
 }

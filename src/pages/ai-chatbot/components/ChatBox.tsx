@@ -10,7 +10,13 @@ import {
   scrollToBottom,
 } from "../helpers";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { getChatHistory, getWelcomeMenu, sendChatMsg } from "../api";
+import {
+  getChatHistory,
+  getWelcomeMenu,
+  rateChatMessage,
+  retryChatMessage,
+  sendChatMsg,
+} from "../api";
 import { getErrorToast } from "@/utils/helpers";
 
 interface ChatBoxProps {
@@ -29,49 +35,65 @@ const ChatBox: React.FC<ChatBoxProps> = ({ onClose, onReset, welcomeData }) => {
     queryFn: () => getChatHistory(sessionId),
     enabled: !!sessionId,
   });
+  const rateMessageMutation = useMutation({
+    mutationFn: rateChatMessage,
+    onSuccess: (_res, variables) => {
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === variables.messageId
+            ? { ...msg, rating: { helpful: variables.helpful } }
+            : msg,
+        ),
+      );
+    },
+    onError: (error) => {
+      getErrorToast(error);
+    },
+  });
+
+  const handleRateMessage = useCallback(
+    (messageId: string, helpful: boolean) => {
+      rateMessageMutation.mutate({ messageId, helpful });
+    },
+    [rateMessageMutation],
+  );
+
+  const retryMessageMutation = useMutation({
+    mutationFn: retryChatMessage,
+    onSuccess: () => {},
+    onError: (error) => {
+      getErrorToast(error);
+    },
+  });
+
+  const handleRetryMessage = useCallback(
+    (messageId: string) => {
+      retryMessageMutation.mutate(messageId);
+    },
+    [retryMessageMutation],
+  );
+
   const sendMessageMutation = useMutation({
-    mutationFn: sendChatMsg,
-    onSuccess: (res: any) => {
+    mutationFn: ({ sessionId, message, __replacedId }: any) =>
+      sendChatMsg({ sessionId, message }),
+    onSuccess: (res: any, variables: any) => {
+      const { __replacedId } = variables;
       const apiMsg = res?.data?.data?.message ?? res?.data?.message;
 
       if (apiMsg && typeof apiMsg === "object") {
-        // If backend echoes back the user's pending message, keep the loader until SSE delivers the bot reply
         if (apiMsg.role === "user") {
+          const updatedMsgs = messages.map((m) => {
+            if (m.id === __replacedId && m.isOutgoing) {
+              return mapApiMessageToChatMessage(apiMsg);
+            } else {
+              return m;
+            }
+          });
+          // console.log({ updatedMsgs });
+          setMessages(updatedMsgs);
           return;
         }
-        const mapped = mapApiMessageToChatMessage(apiMsg);
-        setMessages((prev) => [
-          ...prev.filter((msg) => !msg.isLoading),
-          mapped,
-        ]);
-        return;
       }
-
-      const replyText =
-        typeof res?.data?.data?.reply === "string"
-          ? res.data.data.reply
-          : typeof res?.data?.reply === "string"
-            ? res.data.reply
-            : typeof apiMsg === "string"
-              ? apiMsg
-              : "";
-
-      setMessages((prev) => {
-        const withoutLoader = prev.filter((msg) => !msg.isLoading);
-        if (!replyText) return withoutLoader;
-        return [
-          ...withoutLoader,
-          {
-            id: `${Date.now()}-bot`,
-            text: replyText,
-            isOutgoing: false,
-            timestamp: new Date().toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
-          },
-        ];
-      });
     },
     onError: (error) => {
       getErrorToast(error);
@@ -92,14 +114,14 @@ const ChatBox: React.FC<ChatBoxProps> = ({ onClose, onReset, welcomeData }) => {
     es.onerror = (err: any) => {
       console.log("Error : ", err);
     };
-    es.addEventListener("connected", (event: MessageEvent) => {
-      console.log("Connected:", event.data);
-    });
+    // es.addEventListener("connected", (event: MessageEvent) => {
+    //   console.log("Connected:", event.data);
+    // });
 
-    // Heartbeat
-    es.addEventListener("heartbeat", (event: MessageEvent) => {
-      console.log("Heartbeat:", event.data);
-    });
+    // // Heartbeat
+    // es.addEventListener("heartbeat", (event: MessageEvent) => {
+    //   console.log("Heartbeat:", event.data);
+    // });
     es.addEventListener("message.created", (event: MessageEvent) => {
       try {
         const parsedData = JSON.parse(event.data);
@@ -121,6 +143,18 @@ const ChatBox: React.FC<ChatBoxProps> = ({ onClose, onReset, welcomeData }) => {
         });
       } catch (err) {
         console.error("Failed to parse message.created event:", err);
+      }
+    });
+    es.addEventListener("message.status", (event: any) => {
+      const parsedData = JSON.parse(event.data);
+      if (parsedData.messageId) {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === parsedData.messageId
+              ? { ...m, status: parsedData.status }
+              : m,
+          ),
+        );
       }
     });
     return es;
@@ -160,9 +194,9 @@ const ChatBox: React.FC<ChatBoxProps> = ({ onClose, onReset, welcomeData }) => {
         const mappedMsgs = chatHistoryMessages.messages.map(
           mapApiMessageToChatMessage,
         );
-        const outgoingMsgs = [...mappedMsgs].filter((m) => m.isOutgoing);
-        const lastOutgoingMsg = outgoingMsgs[outgoingMsgs.length - 1];
-        if (lastOutgoingMsg && !lastOutgoingMsg.isAnswered) {
+        const incomingMsgs = [...mappedMsgs].filter((m) => !m.isOutgoing);
+        const lastIncomingMsg = incomingMsgs[incomingMsgs.length - 1];
+        if (lastIncomingMsg && !lastIncomingMsg.isAnswered) {
           appendWelcomeMsg = true;
         }
 
@@ -182,9 +216,10 @@ const ChatBox: React.FC<ChatBoxProps> = ({ onClose, onReset, welcomeData }) => {
     (messageText: string) => {
       const trimmed = messageText.trim();
       if (!trimmed || !sessionId) return;
+      const id = `${Date.now()}-user`;
 
       const userMessage: ChatMessage = {
-        id: `${Date.now()}-user`,
+        id: id,
         text: trimmed,
         isOutgoing: true,
         timestamp: new Date().toLocaleTimeString([], {
@@ -209,6 +244,7 @@ const ChatBox: React.FC<ChatBoxProps> = ({ onClose, onReset, welcomeData }) => {
       sendMessageMutation.mutate({
         sessionId,
         message: trimmed,
+        __replacedId: id,
       });
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -225,7 +261,14 @@ const ChatBox: React.FC<ChatBoxProps> = ({ onClose, onReset, welcomeData }) => {
         onClose={onClose}
         onReset={onReset ?? generateNewSession}
       />
-      <MessageLists messages={messages} sendMessageFn={sendMessageFn} />
+      <MessageLists
+        messages={messages}
+        sendMessageFn={sendMessageFn}
+        onRateMessage={handleRateMessage}
+        isRating={rateMessageMutation.isPending}
+        onRetryMessage={handleRetryMessage}
+        isRetrying={retryMessageMutation.isPending}
+      />
       <MessageInput sendMessageFn={sendMessageFn} />
     </div>
   );

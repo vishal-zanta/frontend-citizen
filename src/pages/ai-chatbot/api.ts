@@ -14,3 +14,19 @@ export const getChatHistory = async (sessionId: any) => {
   const { data } = await axios.get(baseURL + `/chat/history/${sessionId}`);
   return data?.data || data;
 };
+
+export const rateChatMessage = async ({
+  messageId,
+  helpful,
+}: {
+  messageId: string;
+  helpful: boolean;
+}) => {
+  return axios.post(baseURL + `/chat/messages/${messageId}/rate`, {
+    helpful,
+  });
+};
+
+export const retryChatMessage = async (messageId: string) => {
+  return axios.post(baseURL + `/chat/messages/${messageId}/retry`);
+};
