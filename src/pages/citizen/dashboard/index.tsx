@@ -332,9 +332,14 @@ export default function CitizenDashboard() {
         <QuickActions t={t} />
 
         {/* Clickable stat boxes */}
-        <LoaderErrWrapper isLoading={isLoading} error={error}>
-          <StatsGrid stats={stats} />
-        </LoaderErrWrapper>
+        <div className="space-y-2.5">
+          <h2 className="text-base sm:text-lg font-semibold text-foreground">
+            {t("My Complaint Status", "मेरी शिकायत की स्थिति")}
+          </h2>
+          <LoaderErrWrapper isLoading={isLoading} error={error}>
+            <StatsGrid stats={stats} />
+          </LoaderErrWrapper>
+        </div>
 
         {/* Search & Filter Bar */}
         <SearchComplaint
