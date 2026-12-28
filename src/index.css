@@ -304,3 +304,7 @@ input[type="date"]{
 .black-white {
   filter: grayscale(1) contrast(100%);
 }
+
+.leaflet-bottom.leaflet-right {
+  display: none !important;
+}

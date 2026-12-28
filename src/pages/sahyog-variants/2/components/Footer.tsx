@@ -1,6 +1,7 @@
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import biharLogo from "@/assets/sahyog-variants/2/bihar-logo.webp";
+import FooterAddMap from "./FooterAddMap";
 
 const Footer: React.FC = () => {
   const { lang, t } = useLanguage();
@@ -81,6 +82,7 @@ const Footer: React.FC = () => {
               </>
             )}
           </p>
+          <FooterAddMap />
         </div>
       </div>
 
