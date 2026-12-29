@@ -122,6 +122,8 @@ export default function ComplaintTimeline({
         const en = `Complaint ${statusItem.badgeLabel || statusItem.label}`;
         const hi = `शिकायत ${statusItem.badgeLabelHindi || statusItem.labelHindi || statusItem.badgeLabel || statusItem.label}`;
         return translate ? translate(en, hi) : en;
+      }else{
+         return translate ? translate(statusKey, statusKey) : statusKey;
       }
     }
 
