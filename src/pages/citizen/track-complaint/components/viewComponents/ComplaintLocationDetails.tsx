@@ -38,7 +38,7 @@ export default function ComplaintLocationDetails({
           <Navigation className="w-4 h-4 text-primary shrink-0" />
           {t(
             "Location Details / Place of Occurrence",
-            "स्थान का विवरण / घटना का स्थान",
+            "शिकायत संबंधित स्थान का विवरण",
           )}
         </h4>
         {typeof loc.isUrban === "boolean" && (

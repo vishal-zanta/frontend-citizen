@@ -44,22 +44,24 @@ export default function useRaiseComplaintForm({
   const [formStep, setFormStep] = useState(0);
 
   // Form State initialized to standard default values
-  const [complaintForm, setComplaintForm] = useState<GrievanceFormValues>(() => ({
-    ...defaultValues,
-    citizenInfo: {
-      ...defaultValues.citizenInfo,
-      mobile: mobile || "",
-    },
-    communication: {
-      feedbackConsent: true,
-    },
-    isCrpEqualPerAdd: false,
-    isLocationEqualPerAdd: false,
-    address: {
-      ...defaultValues.address,
-      state: "Bihar",
-    },
-  }));
+  const [complaintForm, setComplaintForm] = useState<GrievanceFormValues>(
+    () => ({
+      ...defaultValues,
+      citizenInfo: {
+        ...defaultValues.citizenInfo,
+        mobile: mobile || "",
+      },
+      communication: {
+        feedbackConsent: true,
+      },
+      isCrpEqualPerAdd: false,
+      isLocationEqualPerAdd: false,
+      address: {
+        ...defaultValues.address,
+        state: "Bihar",
+      },
+    }),
+  );
 
   // Update mobile if changed from login
   useEffect(() => {
@@ -265,10 +267,10 @@ export default function useRaiseComplaintForm({
 
       const formData = getFormData(submissionData, []);
       console.log("Final FormData:", Object.fromEntries(formData as any));
-      const res: any = await postComplaints(formData, {isChatBot: true});
+      const res: any = await postComplaints(formData, { isChatBot: true });
       const resData = res?.data?.data || res?.data || {};
       const generatedId =
-        resData?.internalId || 
+        resData?.internalId ||
         resData?.externalComplaintId ||
         resData?.grievanceId ||
         resData?.id ||
@@ -357,7 +359,11 @@ export default function useRaiseComplaintForm({
           onChange: (val: string) => {
             setComplaintForm((p) => ({
               ...p,
-              classification: { ...p.classification, department: val, service: "" },
+              classification: {
+                ...p.classification,
+                department: val,
+                service: "",
+              },
             }));
           },
           onSend: (val: string) => {
@@ -365,7 +371,11 @@ export default function useRaiseComplaintForm({
             handleSendMessage(opt?.label || val);
             setComplaintForm((p) => ({
               ...p,
-              classification: { ...p.classification, department: val, service: "" },
+              classification: {
+                ...p.classification,
+                department: val,
+                service: "",
+              },
             }));
             setFormStep((prev) => prev + 1);
           },
@@ -414,7 +424,10 @@ export default function useRaiseComplaintForm({
           onChange: (e: any) => {
             setComplaintForm((p) => ({
               ...p,
-              citizenInfo: { ...p.citizenInfo, alternateMobile: e.target.value },
+              citizenInfo: {
+                ...p.citizenInfo,
+                alternateMobile: e.target.value,
+              },
             }));
           },
           onSend: (val: string) => {
@@ -464,7 +477,8 @@ export default function useRaiseComplaintForm({
       {
         id: "perm-q-urban",
         text: "[Permanent Address] Is your permanent address in a Rural or Urban area?",
-        textHindi: "[स्थायी पता] आपका स्थायी पता ग्रामीण क्षेत्र में है या शहरी?",
+        textHindi:
+          "[स्थायी पता] आपका स्थायी पता ग्रामीण क्षेत्र में है या शहरी?",
         InputComponent: ChatSelectInput,
         InputProps: {
           placeholder: t("Select Area Type", "क्षेत्र का प्रकार चुनें"),
@@ -486,7 +500,9 @@ export default function useRaiseComplaintForm({
           },
           onSend: (val: string) => {
             const isUrb = val === "true";
-            handleSendMessage(isUrb ? t("Urban", "शहरी") : t("Rural", "ग्रामीण"));
+            handleSendMessage(
+              isUrb ? t("Urban", "शहरी") : t("Rural", "ग्रामीण"),
+            );
             setComplaintForm((p) => ({
               ...p,
               citizenInfo: {
@@ -502,10 +518,14 @@ export default function useRaiseComplaintForm({
       {
         id: "perm-q-addrline",
         text: "[Permanent Address] Please enter your permanent address details (House no., Street, Area):",
-        textHindi: "[स्थायी पता] अपना स्थायी पता विवरण (मकान संख्या, सड़क, क्षेत्र) दर्ज करें:",
+        textHindi:
+          "[स्थायी पता] अपना स्थायी पता विवरण (मकान संख्या, सड़क, क्षेत्र) दर्ज करें:",
         InputComponent: ChatMessageInput,
         InputProps: {
-          placeholder: t("House no., Street, Area", "मकान संख्या, सड़क, क्षेत्र"),
+          placeholder: t(
+            "House no., Street, Area",
+            "मकान संख्या, सड़क, क्षेत्र",
+          ),
           maxLength: 50,
           required: true,
           value: complaintForm.citizenInfo.address.addressLine,
@@ -566,7 +586,9 @@ export default function useRaiseComplaintForm({
             }));
           },
           onSend: (val: string) => {
-            const opt = permAddressFields.districtOptions.find((d: any) => d.value === val);
+            const opt = permAddressFields.districtOptions.find(
+              (d: any) => d.value === val,
+            );
             handleSendMessage(opt?.label || val);
             setComplaintForm((p) => ({
               ...p,
@@ -618,7 +640,9 @@ export default function useRaiseComplaintForm({
             }));
           },
           onSend: (val: string) => {
-            const opt = permAddressFields.blockOptions.find((b: any) => b.value === val);
+            const opt = permAddressFields.blockOptions.find(
+              (b: any) => b.value === val,
+            );
             handleSendMessage(opt?.label || val);
             setComplaintForm((p) => ({
               ...p,
@@ -652,8 +676,8 @@ export default function useRaiseComplaintForm({
               ? t("Loading municipal bodies...", "नगर निकाय लोड हो रहे हैं...")
               : t("Select Municipal Body", "नगर निकाय चुनें")
             : permAddressFields.isPanchayatsLoading
-            ? t("Loading panchayats...", "पंचायत लोड हो रही हैं...")
-            : t("Select Panchayat name", "पंचायत का नाम चुनें"),
+              ? t("Loading panchayats...", "पंचायत लोड हो रही हैं...")
+              : t("Select Panchayat name", "पंचायत का नाम चुनें"),
           options: permIsUrban
             ? permAddressFields.urbanPanchayatOptions
             : permAddressFields.panchayatOptions,
@@ -671,7 +695,11 @@ export default function useRaiseComplaintForm({
                 ...p,
                 citizenInfo: {
                   ...p.citizenInfo,
-                  address: { ...p.citizenInfo.address, urbanPanchayat: val, ward: "" },
+                  address: {
+                    ...p.citizenInfo.address,
+                    urbanPanchayat: val,
+                    ward: "",
+                  },
                 },
               }));
             } else {
@@ -679,7 +707,11 @@ export default function useRaiseComplaintForm({
                 ...p,
                 citizenInfo: {
                   ...p.citizenInfo,
-                  address: { ...p.citizenInfo.address, panchayat: val, village: "" },
+                  address: {
+                    ...p.citizenInfo.address,
+                    panchayat: val,
+                    village: "",
+                  },
                 },
               }));
             }
@@ -695,7 +727,11 @@ export default function useRaiseComplaintForm({
                 ...p,
                 citizenInfo: {
                   ...p.citizenInfo,
-                  address: { ...p.citizenInfo.address, urbanPanchayat: val, ward: "" },
+                  address: {
+                    ...p.citizenInfo.address,
+                    urbanPanchayat: val,
+                    ward: "",
+                  },
                 },
               }));
             } else {
@@ -703,7 +739,11 @@ export default function useRaiseComplaintForm({
                 ...p,
                 citizenInfo: {
                   ...p.citizenInfo,
-                  address: { ...p.citizenInfo.address, panchayat: val, village: "" },
+                  address: {
+                    ...p.citizenInfo.address,
+                    panchayat: val,
+                    village: "",
+                  },
                 },
               }));
             }
@@ -727,8 +767,8 @@ export default function useRaiseComplaintForm({
               ? t("Loading wards...", "वार्ड लोड हो रहे हैं...")
               : t("Select Ward", "वार्ड चुनें")
             : permAddressFields.isVillagesLoading
-            ? t("Loading villages...", "गाँव लोड हो रहे हैं...")
-            : t("Select Village name", "गाँव का नाम चुनें"),
+              ? t("Loading villages...", "गाँव लोड हो रहे हैं...")
+              : t("Select Village name", "गाँव का नाम चुनें"),
           options: permIsUrban
             ? permAddressFields.wardOptions
             : permAddressFields.villageOptions,
@@ -811,7 +851,9 @@ export default function useRaiseComplaintForm({
             }));
           },
           onSend: (val: string) => {
-            const opt = permAddressFields.thanaOptions.find((t: any) => t.value === val);
+            const opt = permAddressFields.thanaOptions.find(
+              (t: any) => t.value === val,
+            );
             handleSendMessage(opt?.label || val);
             setComplaintForm((p) => ({
               ...p,
@@ -862,7 +904,7 @@ export default function useRaiseComplaintForm({
       {
         id: "perm-q-pincode",
         text: "[Permanent Address] Please enter 6-digit PIN Code of Bihar:",
-        textHindi: "[स्थायी पता] स्थायी पते का 6 अंकों का पिन कोड दर्ज करें:",
+        textHindi: "[स्थायी पता] स्थाई पता का 6 अंकों का पिन कोड दर्ज करें:",
         InputComponent: ChatMessageInput,
         InputProps: {
           placeholder: "800001",
@@ -898,7 +940,7 @@ export default function useRaiseComplaintForm({
       {
         id: "form-q-isCrpEqualPerAdd",
         text: "Is Correspondence Address equal to Permanent Address?",
-        textHindi: "क्या पत्राचार का पता स्थायी पते के समान है?",
+        textHindi: "क्या पत्राचार का पता स्थाई पता के समान है?",
         InputComponent: ChatSelectInput,
         InputProps: {
           placeholder: t("Select option", "विकल्प चुनें"),
@@ -911,8 +953,8 @@ export default function useRaiseComplaintForm({
             complaintForm.isCrpEqualPerAdd === true
               ? "true"
               : complaintForm.isCrpEqualPerAdd === false
-              ? "false"
-              : "",
+                ? "false"
+                : "",
           onChange: (val: string) => {
             const isSame = val === "true";
             if (isSame) {
@@ -1048,7 +1090,8 @@ export default function useRaiseComplaintForm({
           {
             id: "corr-q-urban",
             text: "[Correspondence Address] Is your correspondence address in a Rural or Urban area?",
-            textHindi: "[पत्राचार का पता] आपका पत्राचार का पता ग्रामीण क्षेत्र में है या शहरी?",
+            textHindi:
+              "[पत्राचार का पता] आपका पत्राचार का पता ग्रामीण क्षेत्र में है या शहरी?",
             InputComponent: ChatSelectInput,
             InputProps: {
               placeholder: t("Select Area Type", "क्षेत्र का प्रकार चुनें"),
@@ -1067,7 +1110,9 @@ export default function useRaiseComplaintForm({
               },
               onSend: (val: string) => {
                 const isUrb = val === "true";
-                handleSendMessage(isUrb ? t("Urban", "शहरी") : t("Rural", "ग्रामीण"));
+                handleSendMessage(
+                  isUrb ? t("Urban", "शहरी") : t("Rural", "ग्रामीण"),
+                );
                 setComplaintForm((p) => ({
                   ...p,
                   address: { ...p.address, isUrban: isUrb },
@@ -1080,10 +1125,14 @@ export default function useRaiseComplaintForm({
           {
             id: "corr-q-addrline",
             text: "[Correspondence Address] Please enter your correspondence address details (House no., Street, Area):",
-            textHindi: "[पत्राचार का पता] अपना पत्राचार पता विवरण (मकान संख्या, सड़क, क्षेत्र) दर्ज करें:",
+            textHindi:
+              "[पत्राचार का पता] अपना पत्राचार पता विवरण (मकान संख्या, सड़क, क्षेत्र) दर्ज करें:",
             InputComponent: ChatMessageInput,
             InputProps: {
-              placeholder: t("House no., Street, Area", "मकान संख्या, सड़क, क्षेत्र"),
+              placeholder: t(
+                "House no., Street, Area",
+                "मकान संख्या, सड़क, क्षेत्र",
+              ),
               maxLength: 50,
               required: true,
               value: complaintForm.address.addressLine,
@@ -1213,11 +1262,14 @@ export default function useRaiseComplaintForm({
             InputProps: {
               placeholder: corrIsUrban
                 ? corrAddressFields.isUrbanPanchayatsLoading
-                  ? t("Loading municipal bodies...", "नगर निकाय लोड हो रहे हैं...")
+                  ? t(
+                      "Loading municipal bodies...",
+                      "नगर निकाय लोड हो रहे हैं...",
+                    )
                   : t("Select Municipal Body", "नगर निकाय चुनें")
                 : corrAddressFields.isPanchayatsLoading
-                ? t("Loading panchayats...", "पंचायत लोड हो रही हैं...")
-                : t("Select Panchayat name", "पंचायत का नाम चुनें"),
+                  ? t("Loading panchayats...", "पंचायत लोड हो रही हैं...")
+                  : t("Select Panchayat name", "पंचायत का नाम चुनें"),
               options: corrIsUrban
                 ? corrAddressFields.urbanPanchayatOptions
                 : corrAddressFields.panchayatOptions,
@@ -1279,8 +1331,8 @@ export default function useRaiseComplaintForm({
                   ? t("Loading wards...", "वार्ड लोड हो रहे हैं...")
                   : t("Select Ward", "वार्ड चुनें")
                 : corrAddressFields.isVillagesLoading
-                ? t("Loading villages...", "गाँव लोड हो रहे हैं...")
-                : t("Select Village name", "गाँव का नाम चुनें"),
+                  ? t("Loading villages...", "गाँव लोड हो रहे हैं...")
+                  : t("Select Village name", "गाँव का नाम चुनें"),
               options: corrIsUrban
                 ? corrAddressFields.wardOptions
                 : corrAddressFields.villageOptions,
@@ -1364,7 +1416,8 @@ export default function useRaiseComplaintForm({
           {
             id: "corr-q-landmark",
             text: "[Correspondence Address] Please enter nearby landmark (or skip):",
-            textHindi: "[पत्राचार का पता] नजदीकी लैंडमार्क दर्ज करें (या छोड़ें):",
+            textHindi:
+              "[पत्राचार का पता] नजदीकी लैंडमार्क दर्ज करें (या छोड़ें):",
             InputComponent: ChatMessageInput,
             InputProps: {
               placeholder: t("Enter Landmark", "लैंडमार्क दर्ज करें"),
@@ -1392,7 +1445,8 @@ export default function useRaiseComplaintForm({
           {
             id: "corr-q-pincode",
             text: "[Correspondence Address] Please enter 6-digit PIN Code of Bihar:",
-            textHindi: "[पत्राचार का पता] पत्राचार पते का 6 अंकों का पिन कोड दर्ज करें:",
+            textHindi:
+              "[पत्राचार का पता] पत्राचार पते का 6 अंकों का पिन कोड दर्ज करें:",
             InputComponent: ChatMessageInput,
             InputProps: {
               placeholder: "800001",
@@ -1452,10 +1506,14 @@ export default function useRaiseComplaintForm({
           {
             id: "corr-q-addrline-ext",
             text: "[Correspondence Address] Please enter your address details (House no., Street, Area):",
-            textHindi: "[पत्राचार का पता] अपना पता विवरण (मकान संख्या, सड़क, क्षेत्र) दर्ज करें:",
+            textHindi:
+              "[पत्राचार का पता] अपना पता विवरण (मकान संख्या, सड़क, क्षेत्र) दर्ज करें:",
             InputComponent: ChatMessageInput,
             InputProps: {
-              placeholder: t("House no., Street, Area", "मकान संख्या, सड़क, क्षेत्र"),
+              placeholder: t(
+                "House no., Street, Area",
+                "मकान संख्या, सड़क, क्षेत्र",
+              ),
               maxLength: 50,
               required: true,
               value: complaintForm.address.addressLine,
@@ -1480,7 +1538,8 @@ export default function useRaiseComplaintForm({
           {
             id: "corr-q-addrline2",
             text: "[Correspondence Address] Please enter Address Line 2 (Apartment, suite, landmark) or skip:",
-            textHindi: "[पत्राचार का पता] पता विवरण 2 (अपार्टमेंट, सुइट, लैंडमार्क) दर्ज करें (या छोड़ें):",
+            textHindi:
+              "[पत्राचार का पता] पता विवरण 2 (अपार्टमेंट, सुइट, लैंडमार्क) दर्ज करें (या छोड़ें):",
             InputComponent: ChatMessageInput,
             InputProps: {
               placeholder: t(
@@ -1511,7 +1570,8 @@ export default function useRaiseComplaintForm({
           {
             id: "corr-q-pincode-ext",
             text: "[Correspondence Address] Please enter 6-digit PIN Code:",
-            textHindi: "[पत्राचार का पता] पत्राचार पते का 6 अंकों का पिन कोड दर्ज करें:",
+            textHindi:
+              "[पत्राचार का पता] पत्राचार पते का 6 अंकों का पिन कोड दर्ज करें:",
             InputComponent: ChatMessageInput,
             InputProps: {
               placeholder: "800001",
@@ -1595,7 +1655,9 @@ export default function useRaiseComplaintForm({
             }));
           },
           onSend: (val: string) => {
-            const opt = grievanceNatureOptions.find((n: any) => n.value === val);
+            const opt = grievanceNatureOptions.find(
+              (n: any) => n.value === val,
+            );
             handleSendMessage(opt?.label || val);
             setComplaintForm((p) => ({
               ...p,
@@ -1642,7 +1704,7 @@ export default function useRaiseComplaintForm({
     const isLocationEqualQuestion = {
       id: "form-q-isLocationEqualPerAdd",
       text: "[Incident Location] Is Location Address equal to Permanent Address?",
-      textHindi: "[घटना का स्थान] क्या घटना का स्थान स्थायी पते के समान है?",
+      textHindi: "[घटना का स्थान] क्या घटना का स्थान स्थाई पता के समान है?",
       InputComponent: ChatSelectInput,
       InputProps: {
         placeholder: t("Select option", "विकल्प चुनें"),
@@ -1655,8 +1717,8 @@ export default function useRaiseComplaintForm({
           complaintForm.isLocationEqualPerAdd === true
             ? "true"
             : complaintForm.isLocationEqualPerAdd === false
-            ? "false"
-            : "",
+              ? "false"
+              : "",
         onChange: (val: string) => {
           const isSame = val === "true";
           if (isSame) {
@@ -1725,7 +1787,8 @@ export default function useRaiseComplaintForm({
       {
         id: "loc-q-urban",
         text: "[Incident Location] Did the incident occur in a Rural or Urban area?",
-        textHindi: "[घटना का स्थान] क्या घटना ग्रामीण क्षेत्र में हुई थी या शहरी?",
+        textHindi:
+          "[घटना का स्थान] क्या घटना ग्रामीण क्षेत्र में हुई थी या शहरी?",
         InputComponent: ChatSelectInput,
         InputProps: {
           placeholder: t("Select Area Type", "क्षेत्र का प्रकार चुनें"),
@@ -1744,7 +1807,9 @@ export default function useRaiseComplaintForm({
           },
           onSend: (val: string) => {
             const isUrb = val === "true";
-            handleSendMessage(isUrb ? t("Urban", "शहरी") : t("Rural", "ग्रामीण"));
+            handleSendMessage(
+              isUrb ? t("Urban", "शहरी") : t("Rural", "ग्रामीण"),
+            );
             setComplaintForm((p) => ({
               ...p,
               location: { ...p.location, isUrban: isUrb },
@@ -1760,7 +1825,10 @@ export default function useRaiseComplaintForm({
         textHindi: "[घटना का स्थान] घटना का सटीक स्थान या पता विवरण दर्ज करें:",
         InputComponent: ChatMessageInput,
         InputProps: {
-          placeholder: t("House no., Street, Area", "मकान संख्या, सड़क, क्षेत्र"),
+          placeholder: t(
+            "House no., Street, Area",
+            "मकान संख्या, सड़क, क्षेत्र",
+          ),
           maxLength: 50,
           required: true,
           value: complaintForm.location.addressLine,
@@ -1812,7 +1880,9 @@ export default function useRaiseComplaintForm({
             }));
           },
           onSend: (val: string) => {
-            const opt = locAddressFields.districtOptions.find((d: any) => d.value === val);
+            const opt = locAddressFields.districtOptions.find(
+              (d: any) => d.value === val,
+            );
             handleSendMessage(opt?.label || val);
             setComplaintForm((p) => ({
               ...p,
@@ -1858,7 +1928,9 @@ export default function useRaiseComplaintForm({
             }));
           },
           onSend: (val: string) => {
-            const opt = locAddressFields.blockOptions.find((b: any) => b.value === val);
+            const opt = locAddressFields.blockOptions.find(
+              (b: any) => b.value === val,
+            );
             handleSendMessage(opt?.label || val);
             setComplaintForm((p) => ({
               ...p,
@@ -1889,8 +1961,8 @@ export default function useRaiseComplaintForm({
               ? t("Loading municipal bodies...", "नगर निकाय लोड हो रहे हैं...")
               : t("Select Municipal Body", "नगर निकाय चुनें")
             : locAddressFields.isPanchayatsLoading
-            ? t("Loading panchayats...", "पंचायत लोड हो रही हैं...")
-            : t("Select Panchayat name", "पंचायत का नाम चुनें"),
+              ? t("Loading panchayats...", "पंचायत लोड हो रही हैं...")
+              : t("Select Panchayat name", "पंचायत का नाम चुनें"),
           options: locIsUrban
             ? locAddressFields.urbanPanchayatOptions
             : locAddressFields.panchayatOptions,
@@ -1952,8 +2024,8 @@ export default function useRaiseComplaintForm({
               ? t("Loading wards...", "वार्ड लोड हो रहे हैं...")
               : t("Select Ward", "वार्ड चुनें")
             : locAddressFields.isVillagesLoading
-            ? t("Loading villages...", "गाँव लोड हो रहे हैं...")
-            : t("Select Village name", "गाँव का नाम चुनें"),
+              ? t("Loading villages...", "गाँव लोड हो रहे हैं...")
+              : t("Select Village name", "गाँव का नाम चुनें"),
           options: locIsUrban
             ? locAddressFields.wardOptions
             : locAddressFields.villageOptions,
@@ -2021,7 +2093,9 @@ export default function useRaiseComplaintForm({
             }));
           },
           onSend: (val: string) => {
-            const opt = locAddressFields.thanaOptions.find((t: any) => t.value === val);
+            const opt = locAddressFields.thanaOptions.find(
+              (t: any) => t.value === val,
+            );
             handleSendMessage(opt?.label || val);
             setComplaintForm((p) => ({
               ...p,
@@ -2035,7 +2109,8 @@ export default function useRaiseComplaintForm({
       {
         id: "loc-q-landmark",
         text: "[Incident Location] Please enter nearby landmark of incident location (or skip):",
-        textHindi: "[घटना का स्थान] घटना स्थल का नजदीकी लैंडमार्क दर्ज करें (या छोड़ें):",
+        textHindi:
+          "[घटना का स्थान] घटना स्थल का नजदीकी लैंडमार्क दर्ज करें (या छोड़ें):",
         InputComponent: ChatMessageInput,
         InputProps: {
           placeholder: t("Enter Landmark", "लैंडमार्क दर्ज करें"),
@@ -2110,7 +2185,9 @@ export default function useRaiseComplaintForm({
             }));
           },
           onSend: (val: string) => {
-            const opt = affectedBeneficiaryOptions.find((b: any) => b.value === val);
+            const opt = affectedBeneficiaryOptions.find(
+              (b: any) => b.value === val,
+            );
             handleSendMessage(opt?.label || val);
             setComplaintForm((p) => ({
               ...p,
@@ -2127,7 +2204,10 @@ export default function useRaiseComplaintForm({
         textHindi: "लागू होने वाली संवेदनशीलता श्रेणी चुनें (या छोड़ें):",
         InputComponent: ChatSelectInput,
         InputProps: {
-          placeholder: t("Select categories (optional)", "श्रेणी चुनें (वैकल्पिक)"),
+          placeholder: t(
+            "Select categories (optional)",
+            "श्रेणी चुनें (वैकल्पिक)",
+          ),
           options: vulnerabilityOptions,
           isMultiple: true,
           required: false,
@@ -2139,7 +2219,9 @@ export default function useRaiseComplaintForm({
               seniorCitizen: valArray.includes("seniorCitizen"),
               woman: valArray.includes("woman"),
               personWithDisability: valArray.includes("personWithDisability"),
-              economicallyWeakerSection: valArray.includes("economicallyWeakerSection"),
+              economicallyWeakerSection: valArray.includes(
+                "economicallyWeakerSection",
+              ),
               general: valArray.includes("general"),
             };
             setComplaintForm((p) => ({
@@ -2150,7 +2232,9 @@ export default function useRaiseComplaintForm({
           onSend: async (valArray: any) => {
             const arr = Array.isArray(valArray) ? valArray : [];
             const labels = arr
-              .map((v) => vulnerabilityOptions.find((o) => o.value === v)?.label)
+              .map(
+                (v) => vulnerabilityOptions.find((o) => o.value === v)?.label,
+              )
               .filter(Boolean)
               .join(", ");
             handleSendMessage(labels || t("Skipped", "छोड़ दिया"));
@@ -2159,7 +2243,9 @@ export default function useRaiseComplaintForm({
               seniorCitizen: arr.includes("seniorCitizen"),
               woman: arr.includes("woman"),
               personWithDisability: arr.includes("personWithDisability"),
-              economicallyWeakerSection: arr.includes("economicallyWeakerSection"),
+              economicallyWeakerSection: arr.includes(
+                "economicallyWeakerSection",
+              ),
               general: arr.includes("general"),
             };
 
@@ -2238,8 +2324,14 @@ export default function useRaiseComplaintForm({
   }, [isFlowActive]);
 
   return {
-    InputComponent: isFlowActive && formStep < questions.length ? activeQuestion?.InputComponent : null,
-    inputProps: isFlowActive && formStep < questions.length ? activeQuestion?.InputProps : null,
+    InputComponent:
+      isFlowActive && formStep < questions.length
+        ? activeQuestion?.InputComponent
+        : null,
+    inputProps:
+      isFlowActive && formStep < questions.length
+        ? activeQuestion?.InputProps
+        : null,
     formStep,
     setFormStep,
     complaintForm,

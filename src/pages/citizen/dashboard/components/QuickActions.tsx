@@ -33,7 +33,7 @@ export default function QuickActions({ t }: QuickActionsProps) {
       title: t("Complaint Status", "शिकायत की स्थिति"),
       subtitle: t(
         "Track real-time progress and action taken status",
-        "शिकायत की प्रगति और उस पर की गई कार्रवाई की स्थिति वास्तविक समय में देखें।"
+        "शिकायत की वास्तविक स्थिति देखें"
       ),
       actionText: t("Check Status", "स्थिति देखें"),
       icon: LineChart,
@@ -47,7 +47,7 @@ export default function QuickActions({ t }: QuickActionsProps) {
       title: t("My Feedback", "मेरी प्रतिक्रिया"),
       subtitle: t(
         "Share your satisfaction rating & feedback on resolution",
-        "शिकायत के समाधान पर अपनी संतुष्टि की रेटिंग और प्रतिक्रिया साझा करें।"
+        "अपनी प्रतिक्रिया साझा करें"
       ),
       actionText: t("Give Feedback", "प्रतिक्रिया दें"),
       icon: MessageSquareHeart,

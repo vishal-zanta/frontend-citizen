@@ -31,8 +31,8 @@ export default function Form({
           />
           <RhfInput
             name="locationOfIncident"
-            label={t("Location of Incident", "घटना का स्थान")}
-            placeholder={t("Enter location of incident", "घटना का स्थान दर्ज करें")}
+            label={t("Location of Incident", "शिकायत संबंधित स्थान का विवरण")}
+            placeholder={t("Enter location of incident", "शिकायत संबंधित स्थान का विवरण दर्ज करें")}
             maxLength={100}
             required
           />

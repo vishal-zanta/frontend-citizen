@@ -253,7 +253,7 @@ const HealthDepartmentDetailView = ({
             />
             <InfoRow
               icon={MapPin}
-              label={t("Location of Incident", "घटना का स्थान")}
+              label={t("Location of Incident", "शिकायत संबंधित स्थान का विवरण")}
               value={payload?.locationOfIncident}
             />
           </SectionCard>

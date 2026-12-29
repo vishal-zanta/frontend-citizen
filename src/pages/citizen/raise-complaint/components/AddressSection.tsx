@@ -582,16 +582,12 @@ export default function AddressSection({ t }: AddressSectionProps) {
 
   React.useEffect(() => {
     if (isCrpEqualPerAdd) {
-      setValue(
-        "address.isUrban",
-        Boolean(permanentAddress?.isUrban),
-        { shouldValidate: true },
-      );
-      setValue(
-        "address.addressLine",
-        permanentAddress?.addressLine || "",
-        { shouldValidate: true },
-      );
+      setValue("address.isUrban", Boolean(permanentAddress?.isUrban), {
+        shouldValidate: true,
+      });
+      setValue("address.addressLine", permanentAddress?.addressLine || "", {
+        shouldValidate: true,
+      });
       setValue("address.state", "Bihar", { shouldValidate: true });
       setValue("address.city", "", { shouldValidate: true });
       setValue("address.district", permanentAddress?.district || "", {
@@ -624,11 +620,7 @@ export default function AddressSection({ t }: AddressSectionProps) {
         shouldValidate: true,
       });
     }
-  }, [
-    isCrpEqualPerAdd,
-    JSON.stringify(permanentAddress),
-    setValue,
-  ]);
+  }, [isCrpEqualPerAdd, JSON.stringify(permanentAddress), setValue]);
 
   const sameAddressAction = isBihar ? (
     <label className="flex items-center gap-2 cursor-pointer select-none text-white text-xs sm:text-sm font-normal normal-case bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-md transition-colors border border-white/20">
@@ -638,7 +630,7 @@ export default function AddressSection({ t }: AddressSectionProps) {
         onChange={(e) => handleToggleSameAddress(e.target.checked)}
         className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
       />
-      <span>{t("Same as Permanent Address", "स्थायी पते के समान")}</span>
+      <span>{t("Same as Permanent Address", "स्थाई पता के समान")}</span>
     </label>
   ) : null;
 

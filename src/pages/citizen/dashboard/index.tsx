@@ -297,12 +297,12 @@ export default function CitizenDashboard() {
       filter: "RESOLVED",
     },
     {
-      label: t("Closed", "बंद"),
+      label: t("Closed", "निष्पादित"),
       value: closedCount,
       filter: "CLOSED",
     },
     {
-      label: t("Reopened", "पुनः खोली गई"),
+      label: t("Reopened", "पुनः खोली गई शिकायतें"),
       value: reopenedCount,
       filter: "REOPENED",
     },

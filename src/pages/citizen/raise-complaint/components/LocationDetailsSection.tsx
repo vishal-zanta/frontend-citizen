@@ -94,7 +94,7 @@ export default function LocationDetailsSection({
     <FormSection
       title={t(
         "Location Details / Place of Occurrence",
-        "स्थान का विवरण / घटना का स्थान",
+        "शिकायत संबंधित स्थान का विवरण",
       )}
       action={
         <label className="flex items-center gap-2 cursor-pointer select-none text-white text-xs sm:text-sm font-normal normal-case bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-md transition-colors border border-white/20">
@@ -104,7 +104,7 @@ export default function LocationDetailsSection({
             onChange={(e) => handleAddressEqualChange(e.target.checked)}
             className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
           />
-          <span>{t("Same as Permanent Address", "स्थायी पते के समान")}</span>
+          <span>{t("Same as Permanent Address", "स्थाई पता के समान")}</span>
         </label>
       }
     >
