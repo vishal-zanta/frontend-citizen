@@ -74,7 +74,7 @@ const Pagination: React.FC<PaginationProps> = ({
       {/* Rows per page Selector */}
       <div className="flex items-center gap-2 text-sm text-foreground">
         <span className="text-xs text-foreground font-medium">
-          {t("Page size:", "पृष्ठ आकार:")}
+          {t("Page size:", "प्रति पृष्ठ रिकॉर्ड की संख्या:")}
         </span>
         <Select
           value={String(limit)}

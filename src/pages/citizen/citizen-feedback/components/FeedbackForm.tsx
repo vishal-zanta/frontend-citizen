@@ -183,7 +183,7 @@ function ComplaintDropdown({ value, onChange, t }: ComplaintDropdownProps) {
           <span className="flex-1 text-left text-muted-foreground">
             {t(
               "Search or select a resolved complaint…",
-              "समाधान की गई शिकायत खोजें…",
+              "समाधान की गई शिकायत खोजें या चुनें...",
             )}
           </span>
         )}
@@ -383,7 +383,7 @@ export default function FeedbackForm({ onSuccess }: FeedbackFormProps) {
         <p className="text-xs text-muted-foreground mt-1 mb-2">
           {t(
             "Only Resolved and Closed complaints are listed. Scroll inside the dropdown to load more.",
-            "केवल समाधान की गई और बंद शिकायतें सूची में हैं। अधिक के लिए ड्रॉपडाउन में स्क्रॉल करें।",
+            "सूची में केवल समाधान की गई और बंद शिकायतें दिखाई जाती हैं। अधिक शिकायतें लोड करने के लिए ड्रॉपडाउन के अंदर स्क्रॉल करें।",
           )}
         </p>
         <ComplaintDropdown

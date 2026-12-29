@@ -96,7 +96,7 @@ export default function TopBar({ onToggleSidebar, sidebarOpen }: TopBarProps) {
           {/* {info.label}asdf */}
            {t(
             `Welcome, ${profile?.fullName ?? "Citizen"}!`,
-            `स्वागत, ${profile?.fullName ?? "Citizen"}!`,
+            `स्वागत है, ${profile?.fullName ?? "Citizen"}!`,
           )}
         </span>
       </div>

@@ -16,10 +16,10 @@ export default function QuickActions({ t }: QuickActionsProps) {
     {
       id: "register",
       to: "/citizen/raise",
-      title: t("Register Complaint", "शिकायत पंजीकरण"),
+      title: t("Register Complaint", "शिकायत दर्ज करें"),
       subtitle: t(
         "File your grievance online through our digital portal",
-        "ऑनलाइन पोर्टल के माध्यम से अपनी नई शिकायत दर्ज करें"
+        "हमारे डिजिटल पोर्टल के माध्यम से अपनी शिकायत ऑनलाइन दर्ज करें।"
       ),
       actionText: t("Register Complaint", "शिकायत दर्ज करें"),
       icon: FilePenLine,
@@ -33,7 +33,7 @@ export default function QuickActions({ t }: QuickActionsProps) {
       title: t("Complaint Status", "शिकायत की स्थिति"),
       subtitle: t(
         "Track real-time progress and action taken status",
-        "अपनी शिकायत संख्या दर्ज कर वर्तमान शिकायत की स्थिति देखें"
+        "शिकायत की प्रगति और उस पर की गई कार्रवाई की स्थिति वास्तविक समय में देखें।"
       ),
       actionText: t("Check Status", "स्थिति देखें"),
       icon: LineChart,
@@ -47,7 +47,7 @@ export default function QuickActions({ t }: QuickActionsProps) {
       title: t("My Feedback", "मेरी प्रतिक्रिया"),
       subtitle: t(
         "Share your satisfaction rating & feedback on resolution",
-        "शिकायत समाधान के संबंध में अपनी शिकायत की प्रतिक्रिया और रेटिंग दें"
+        "शिकायत के समाधान पर अपनी संतुष्टि की रेटिंग और प्रतिक्रिया साझा करें।"
       ),
       actionText: t("Give Feedback", "प्रतिक्रिया दें"),
       icon: MessageSquareHeart,

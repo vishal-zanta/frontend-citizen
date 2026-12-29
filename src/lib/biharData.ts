@@ -5,7 +5,7 @@
 
 export const PORTAL_META = {
   name: "Bihar Sahyog Helpline",
-  nameHindi: "बिहार ई-शिकायत पोर्टल",
+  nameHindi: "बिहार सहयोग हेल्पलाइन",
   tagline: "Good Governance is Public Service - Bihar Government.",
   dept: "",
   version: "v1.0.0",

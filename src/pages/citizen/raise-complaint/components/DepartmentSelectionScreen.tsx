@@ -53,7 +53,7 @@ export default function DepartmentSelectionScreen({
               <p className="text-sm text-muted-foreground mt-0.5">
                 {t(
                   "Currently, complaints can be registered for the following departments",
-                  "वर्तमान में निम्न विभागों से संबंधित शिकायत दर्ज कर सकते है",
+                  "वर्तमान में निम्नलिखित विभागों के लिए शिकायत दर्ज की जा सकती है।",
                 )}
               </p>
             </div>

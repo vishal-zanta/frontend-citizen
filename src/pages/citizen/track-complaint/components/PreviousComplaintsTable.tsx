@@ -85,13 +85,13 @@ export default function PreviousComplaintsTable({
               <thead className="bg-muted/50 text-left text-xs text-muted-foreground whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-3 font-medium text-center">
-                    {t("S.No.", "क्र.सं.")}
+                    {t("S.No.", "क्रम संख्या")}
                   </th>
                   <th className="px-4 py-3 font-medium">
                     {t("Complaint Number", "शिकायत संख्या")}
                   </th>
                   <th className="px-4 py-3 font-medium">
-                    {t("Nature", "प्रकृति")}
+                    {t("Nature", "शिकायत का प्रकार")}
                   </th>
                   <th className="px-4 py-3 font-medium">
                     {t("District", "जिला")}
@@ -111,7 +111,7 @@ export default function PreviousComplaintsTable({
                     title={t("Click to sort by date", "दिनांक अनुसार क्रमबद्ध करने के लिए क्लिक करें")}
                   >
                     <div className="flex items-center gap-1.5">
-                      <span>{t("Raised On", "दर्ज तिथि")}</span>
+                      <span>{t("Raised On", "शिकायत दर्ज करने की तारीख")}</span>
                       {( sortBy === "createdAt") ? (
                         sortOrder === "asc" ? (
                           <ArrowUp className="w-3.5 h-3.5 text-primary" />

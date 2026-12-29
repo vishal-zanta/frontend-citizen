@@ -267,7 +267,7 @@ export default function CitizenDashboard() {
 
   const stats = [
     {
-      label: t("Total Raised", "कुल दर्ज"),
+      label: t("Total Raised", "कुल दर्ज शिकायतें"),
       value: totalCount,
       filter: "all",
     },
@@ -283,7 +283,7 @@ export default function CitizenDashboard() {
     //   filter: "PENDING",
     // },
     {
-      label: t("In Progress", "प्रगति पर"),
+      label: t("In Progress", "प्रगति में"),
       value: inProgressCount,
       filter: "IN_PROGRESS",
       navigateTo: `/citizen/track?filter.status=IN_PROGRESS&filter.department=${externalDepartmentsList
@@ -292,7 +292,7 @@ export default function CitizenDashboard() {
         .join(",")}`,
     },
     {
-      label: t("Resolved", "समाधान की गई"),
+      label: t("Resolved", "समाधान किया गया"),
       value: resolvedCount,
       filter: "RESOLVED",
     },
@@ -307,7 +307,7 @@ export default function CitizenDashboard() {
       filter: "REOPENED",
     },
     {
-      label: t("Escalated", "हस्तांतरित"),
+      label: t("Escalated", "उच्च स्तर पर भेजी गई"),
       value: escalatedCount,
       filter: "ESCALATED",
     },

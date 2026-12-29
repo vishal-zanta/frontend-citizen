@@ -110,7 +110,7 @@ export default function ClassificationSection({
 
         <RhfSelect
           name="classification.nature"
-          label={t("Type / Nature", "शिकायत प्रकार")}
+          label={t("Type / Nature", "शिकायत का प्रकार")}
           placeholder={
             naturesLoading
               ? t("Loading...", "लोड हो रहा है...")
