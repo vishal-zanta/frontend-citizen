@@ -9,7 +9,7 @@ import {
   ThumbsDown,
   ThumbsUp,
 } from "lucide-react";
-import "./MessageBox.css";
+import "./messageBox.css";
 import { ChatMessage } from "../helpers";
 import Markdown from 'react-markdown'
 
