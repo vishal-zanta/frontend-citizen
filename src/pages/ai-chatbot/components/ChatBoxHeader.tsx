@@ -22,7 +22,7 @@ const ChatBoxHeader: React.FC<ChatBoxHeaderProps> = ({ onReset, onClose }) => {
             <span>{t("Bihar Sahyog Assistant", "बिहार सहयोग सहायक")}</span>
           </h3>
           <span className="text-[10px] text-sky-200/90 flex items-center gap-1">
-            <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full inline-block" />
+            {/* <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full inline-block" /> */}
             {t("Online • Sahyog Helpline", "ऑनलाइन • सहयोग हेल्पलाइन")}
           </span>
         </div>

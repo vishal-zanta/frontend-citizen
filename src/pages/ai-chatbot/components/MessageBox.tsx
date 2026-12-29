@@ -45,7 +45,7 @@ const MessageBox: React.FC<MessageBoxProps> = ({ message, onOptionClick, onRateM
     return (
       <div id={`msg-${message.id}-${message.isLoading ? "loader" : message.isOutgoing ? "outgoing" : "incoming"}-${idx}`} className="flex flex-col items-start gap-1">
         <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-card border border-border px-3.5 py-3 shadow-sm">
-          <p className="text-xs sm:text-sm text-foreground leading-relaxed font-medium">
+          <p className="text-xs text-foreground leading-relaxed font-medium">
             {message.text}
           </p>
 
@@ -56,7 +56,7 @@ const MessageBox: React.FC<MessageBoxProps> = ({ message, onOptionClick, onRateM
                   key={idx}
                 //   type="button"
                   onClick={() => onOptionClick?.(option)}
-                  className="w-full text-left px-2.5 py-2 rounded-xl border border-border bg-muted/30 hover:bg-[#1C4D8D]/10 hover:border-[#1C4D8D]/40 text-xs sm:text-sm leading-snug text-foreground transition-colors cursor-pointer shadow-2xs"
+                  className="w-full text-left px-2.5 py-2 rounded-xl border border-border bg-muted/30 hover:bg-[#1C4D8D]/10 hover:border-[#1C4D8D]/40 text-xs leading-snug text-foreground transition-colors cursor-pointer shadow-2xs"
                 >
                   {option}
                 </div>
@@ -82,7 +82,7 @@ const MessageBox: React.FC<MessageBoxProps> = ({ message, onOptionClick, onRateM
       id={`msg-${message.id}-${message.isLoading ? "loader" : message.isOutgoing ? "outgoing" : "incoming"}-${idx}`}
     >
       <div
-        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm  ${
+        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-sm  ${
           message.isOutgoing
             ? "bg-[#1C4D8D] text-white rounded-tr-sm"
             : "bg-card border border-border text-foreground rounded-tl-sm"
