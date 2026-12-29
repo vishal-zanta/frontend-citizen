@@ -256,7 +256,7 @@ const ChatBox: React.FC<ChatBoxProps> = ({ onClose, onReset, welcomeData }) => {
   );
 
   return (
-    <div className="fixed bottom-4 sm:bottom-6 right-3 sm:right-6 z-50 w-[95vw] sm:w-[410px] h-[580px] max-h-[88vh] bg-card rounded-2xl border border-border shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200 light-only">
+    <div className="fixed bottom-4 sm:bottom-6 right-3 sm:right-6 z-[1100] w-[95vw] sm:w-[510px] h-[660px] max-h-[88vh] bg-card rounded-2xl border border-border shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200 light-only">
       <ChatBoxHeader
         onClose={onClose}
         onReset={onReset ?? generateNewSession}

@@ -20,7 +20,7 @@ const FooterAddMap: React.FC = () => {
 
   return (
     <div className="mt-3 space-y-1.5">
-      <div className="rounded-lg overflow-hidden border border-white/15 h-36 w-full [&_.leaflet-control-zoom_a]:!m-0 [&_.leaflet-control-zoom_a]:!text-[#14344c] [&_.leaflet-control-zoom_a]:!bg-white [&_.leaflet-control-zoom_a]:!w-6 [&_.leaflet-control-zoom_a]:!h-6 [&_.leaflet-control-zoom_a]:!leading-6 [&_.leaflet-control-zoom_a]:!p-0 [&_.leaflet-control-zoom_a]:!flex [&_.leaflet-control-zoom_a]:!items-center [&_.leaflet-control-zoom_a]:!justify-center">
+      <div className="relative z-0 isolate rounded-lg overflow-hidden border border-white/15 h-36 w-full [&_.leaflet-control-zoom_a]:!m-0 [&_.leaflet-control-zoom_a]:!text-[#14344c] [&_.leaflet-control-zoom_a]:!bg-white [&_.leaflet-control-zoom_a]:!w-6 [&_.leaflet-control-zoom_a]:!h-6 [&_.leaflet-control-zoom_a]:!leading-6 [&_.leaflet-control-zoom_a]:!p-0 [&_.leaflet-control-zoom_a]:!flex [&_.leaflet-control-zoom_a]:!items-center [&_.leaflet-control-zoom_a]:!justify-center">
         <MapContainer
           center={POSITION}
           zoom={15}
