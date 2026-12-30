@@ -166,6 +166,7 @@ const ComplaintFeedback = ({
         setSelected((prev: any) => ({
           ...prev,
           rating: ratings.overallSatisfaction,
+          detailedRating: ratings,
           feedbackText: feedback,
           status: statusAction === "RESOLVED" ? "RESOLVED" : "REOPENED",
         }));
