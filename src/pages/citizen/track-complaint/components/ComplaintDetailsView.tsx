@@ -101,6 +101,7 @@ export default function ComplaintDetailsView({
             <ComplaintFeedback
               complaintId={complaint?._id}
               existingRating={complaint?.rating}
+              detailedRating={complaint?.detailedRating}
               existingFeedback={complaint?.feedbackText}
               isWithin7Days={isWithin7Days}
               t={t}

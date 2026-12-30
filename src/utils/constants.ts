@@ -29,12 +29,12 @@ export const STATUS_ACTIONS = [
   },
   {
     label: "Closed",
-    labelHindi: "बंद",
+    labelHindi: "निष्पादित",
     value: "CLOSED",
     icon: XCircle,
     color: "bg-red-600 hover:bg-red-700",
     badgeLabel: "Closed",
-    badgeLabelHindi: "बंद",
+    badgeLabelHindi: "निष्पादित",
     badgeClass:
       "bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-800",
     isRemark: true,

@@ -34,6 +34,7 @@ interface Complaint {
   };
   createdAt?: string;
   updatedAt?: string;
+  detailedRating: any
 }
 
 // ─── Custom Complaint Dropdown ────────────────────────────────────────────────
@@ -432,6 +433,7 @@ export default function FeedbackForm({ onSuccess }: FeedbackFormProps) {
             key={selected._id}
             complaintId={selected._id}
             existingRating={selected.rating}
+            detailedRating={selected.detailedRating}
             existingFeedback={selected.feedbackText}
             isWithin7Days={isWithin7Days}
             setSelected={setSelected}

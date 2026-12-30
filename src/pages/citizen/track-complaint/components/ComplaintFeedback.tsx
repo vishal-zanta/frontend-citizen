@@ -20,25 +20,82 @@ import {
 
 interface ComplaintFeedbackProps {
   complaintId: string;
-  existingRating?: number;
+  existingRating?: number | Record<string, number>;
+  detailedRating?: Record<string, any>;
   existingFeedback?: string;
   t: any;
   setSelected?: any;
   isWithin7Days?:boolean
 }
 
+const FEEDBACK_METRICS = [
+  {
+    key: "easeOfRegistering",
+    en: "Ease of registering grievance",
+    hi: "शिकायत दर्ज करने की सरलता",
+  },
+  {
+    key: "portalUserFriendliness",
+    en: "User-friendliness of the portal",
+    hi: "पोर्टल का उपयोग करने में आसानी",
+  },
+  {
+    key: "processingTime",
+    en: "Time taken to process grievance",
+    hi: "शिकायत निस्तारण में लगा समय",
+  },
+  {
+    key: "communicationAndUpdates",
+    en: "Communication and grievance status updates",
+    hi: "संवाद और शिकायत की स्थिति का अपडेट",
+  },
+  {
+    key: "actionTakenForResolution",
+    en: "Action taken for grievance resolution",
+    hi: "शिकायत समाधान के लिए की गई कार्रवाई",
+  },
+  {
+    key: "overallSatisfaction",
+    en: "Overall satisfaction with Sahyog Portal",
+    hi: "सहयोग पोर्टल से समग्र संतुष्टि",
+  },
+] as const;
+
+type MetricKey = (typeof FEEDBACK_METRICS)[number]["key"];
+
+const getInitialRatings = (
+  existingRating?: number | Record<string, number>,
+): Record<MetricKey, number> => {
+  const obj =
+    typeof existingRating === "object" && existingRating !== null
+      ? existingRating
+      : {};
+  return {
+    easeOfRegistering: obj.easeOfRegistering || 0,
+    portalUserFriendliness: obj.portalUserFriendliness || 0,
+    processingTime: obj.processingTime || 0,
+    communicationAndUpdates: obj.communicationAndUpdates || 0,
+    actionTakenForResolution: obj.actionTakenForResolution || 0,
+    overallSatisfaction: obj.overallSatisfaction || 0,
+  };
+};
+
 const ComplaintFeedback = ({
   complaintId,
   existingRating,
+  detailedRating,
   existingFeedback,
   t: propT,
   setSelected,
   isWithin7Days= false
 }: ComplaintFeedbackProps) => {
+  console.log({existingRating, detailedRating})
   const languageContext = useLanguage();
   const t = propT || languageContext?.t || ((en: string, hi: string) => en);
   const queryClient = useQueryClient();
-  const [rating, setRating] = useState(existingRating || 0);
+  const [ratings, setRatings] = useState<Record<MetricKey, number>>(() =>
+    getInitialRatings(existingRating),
+  );
   const [feedback, setFeedback] = useState(existingFeedback || "");
   const [statusAction, setStatusAction] = useState<"RESOLVED" | "REOPEN">("RESOLVED");
   const [reason, setReason] = useState("");
@@ -52,14 +109,30 @@ const ComplaintFeedback = ({
   };
 
   const isAlreadySubmitted =
-    typeof existingRating === "number" && existingRating > 0;
+    (typeof existingRating === "number" && existingRating > 0) ||
+    (typeof existingRating === "object" &&
+      existingRating !== null &&
+      Object.values(existingRating).some((v) => typeof v === "number" && v > 0)) ||
+    (typeof detailedRating === "object" &&
+      detailedRating !== null &&
+      FEEDBACK_METRICS.some((m) => (detailedRating[m.key] || 0) > 0));
+
+  const allRated = FEEDBACK_METRICS.every((m) => ratings[m.key] > 0);
 
   const mutation = useMutation({
     mutationFn: async () => {
       // 1. Submit rating and feedback
       await postComplaintFeedback({
         id: complaintId,
-        data: { rating, feedbackText: feedback },
+        data: {
+          easeOfRegistering: ratings.easeOfRegistering,
+          portalUserFriendliness: ratings.portalUserFriendliness,
+          processingTime: ratings.processingTime,
+          communicationAndUpdates: ratings.communicationAndUpdates,
+          actionTakenForResolution: ratings.actionTakenForResolution,
+          overallSatisfaction: ratings.overallSatisfaction,
+          feedbackText: feedback,
+        },
       });
 
       // 2. Call status API based on selection
@@ -92,7 +165,7 @@ const ComplaintFeedback = ({
       setSelected &&
         setSelected((prev: any) => ({
           ...prev,
-          rating,
+          rating: ratings.overallSatisfaction,
           feedbackText: feedback,
           status: statusAction === "RESOLVED" ? "RESOLVED" : "REOPENED",
         }));
@@ -104,11 +177,11 @@ const ComplaintFeedback = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (rating === 0) {
+    if (!allRated) {
       getErrorToast({
         message: t(
-          "Please select a rating before submitting",
-          "कृपया सबमिट करने से पहले रेटिंग चुनें",
+          "Please rate all 6 parameters before submitting",
+          "कृपया सबमिट करने से पहले सभी 6 मानदंडों को रेट करें",
         ),
       });
       return;
@@ -140,14 +213,12 @@ const ComplaintFeedback = ({
     mutation.mutate();
   };
 
-  useEffect(()=> {
-    if(rating!== existingRating){
-      setRating(existingRating || 0);
-    }
-    if(feedback !== existingFeedback){
+  useEffect(() => {
+    setRatings(getInitialRatings(existingRating));
+    if (feedback !== existingFeedback) {
       setFeedback(existingFeedback || "");
     }
-  },[existingRating,existingFeedback])
+  }, [existingRating, existingFeedback]);
 
   if (isAlreadySubmitted) {
     return (
@@ -157,17 +228,37 @@ const ComplaintFeedback = ({
           <span>{t("Feedback Submitted", "प्रतिक्रिया सबमिट की गई")}</span>
         </div>
         <div className="space-y-2 text-sm text-emerald-950 dark:text-emerald-100">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-medium text-emerald-800 dark:text-emerald-300">
-              {t("Rating", "रेटिंग")}:
-            </span>
-            <Rating
-              rating={existingRating}
-              editable={false}
-              showValue={true}
-              ratingLabels={ratingLabels}
-            />
-          </div>
+          {detailedRating || (typeof existingRating === "object" && existingRating !== null) ? (
+            <div className="space-y-2">
+              {FEEDBACK_METRICS.map((m, idx) => (
+                <div key={m.key} className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="font-medium text-emerald-800 dark:text-emerald-300">
+                    {idx + 1}. {t(m.en, m.hi)}
+                  </span>
+                  <Rating
+                    rating={
+                      (detailedRating || (existingRating as Record<string, number>))?.[m.key] || 0
+                    }
+                    editable={false}
+                    showValue={true}
+                    ratingLabels={ratingLabels}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-medium text-emerald-800 dark:text-emerald-300">
+                {t("Rating", "रेटिंग")}:
+              </span>
+              <Rating
+                rating={typeof existingRating === "number" ? existingRating : 0}
+                editable={false}
+                showValue={true}
+                ratingLabels={ratingLabels}
+              />
+            </div>
+          )}
           {existingFeedback && (
             <div>
               <span className="font-medium text-emerald-800 dark:text-emerald-300">
@@ -191,22 +282,23 @@ const ComplaintFeedback = ({
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <Label className="mb-2 block text-sm font-medium text-muted-foreground">
-            {t(
-              "How satisfied are you with the resolution? *",
-              "आप समाधान से कितने संतुष्ट हैं? *",
-            )}
-          </Label>
-          <Rating
-            rating={rating}
-            editable={true}
-            onRatingChange={(val) => setRating(val)}
-            showValue={true}
-            ratingLabels={ratingLabels}
-            size="lg"
-            className="mt-2"
-          />
+        <div className="space-y-3">
+          {FEEDBACK_METRICS.map((metric, idx) => (
+            <div key={metric.key} className="space-y-1">
+              <Label className="block text-sm font-medium text-muted-foreground">
+                {idx + 1}. {t(metric.en, metric.hi)} *
+              </Label>
+              <Rating
+                rating={ratings[metric.key]}
+                editable={true}
+                onRatingChange={(val: number) =>
+                  setRatings((prev) => ({ ...prev, [metric.key]: val }))
+                }
+                showValue={true}
+                ratingLabels={ratingLabels}
+              />
+            </div>
+          ))}
         </div>
 
         <div className="space-y-2">
@@ -251,7 +343,8 @@ const ComplaintFeedback = ({
               <span>{t("Resolved", "समाधान")}</span>
             </button>
 
-           {isWithin7Days && <button
+           {isWithin7Days && 
+           <button
               type="button"
               onClick={() => setStatusAction("REOPEN")}
               className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
@@ -262,7 +355,8 @@ const ComplaintFeedback = ({
             >
               <RotateCcw className="w-4 h-4 shrink-0" />
               <span>{t("Reopen", "पुनः खोलें")}</span>
-            </button>}
+            </button>
+            }
           </div>
         </div>
 
@@ -299,7 +393,7 @@ const ComplaintFeedback = ({
         <Button
           type="submit"
           disabled={
-            rating === 0 ||
+            !allRated ||
             !feedback.trim() ||
             !reason.trim() ||
             mutation.isPending

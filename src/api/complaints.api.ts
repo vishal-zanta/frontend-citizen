@@ -16,7 +16,7 @@ export const postComplaintFeedback = ({
   data,
 }: {
   id: string;
-  data: { rating: number; feedbackText: string };
+  data: any;
 }) => {
   return instance.post(`/grievances/citizen/${id}/feedback`, data);
 };
